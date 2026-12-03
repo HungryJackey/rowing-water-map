@@ -14,14 +14,14 @@ The move takes about an hour and a half, split between Lauren and us. For visito
 ## What R4HW will own
 
 - **A free Cloudflare account** with the map (a Worker named `rowing-conditions`) and its data store (a KV namespace named `rowing-conditions-data`).
-- **A free GitHub account** with a private repository holding this folder, and the job "Refresh map data" in it. Keep the repository private: the copied Pravaek code came from their private repository.
+- **A free GitHub account** with a repository holding this folder, and the job "Refresh map data" in it. The repository can be public or private: on 3 December 2026 Pravaek agreed that the copy of his code can be public, and our team's copy is public.
 
 Day to day there is nothing to do. If a job run fails, GitHub emails the account that owns the workflow. If the job stops for more than two hours, club pins turn gray rather than showing an old color, and the rest of the map keeps working.
 
 **Cost: $0.**
 
 - **Cloudflare (free plan).** Loading the map's pages is unlimited. Its data requests count toward 100,000 a day. The data store allows 1,000 writes a day, and the job uses about 450 to 650.
-- **GitHub (free plan).** A private repository includes 2,000 job minutes a month. The job runs 48 times a day at about a minute each, roughly 1,500 minutes a month.
+- **GitHub (free plan).** The job runs 48 times a day at about a minute each, roughly 1,500 minutes a month. A public repository doesn't count job minutes. A private one includes 2,000 a month.
 
 ## Before you start: check with the code's owners
 
@@ -40,14 +40,14 @@ Use an R4HW email address that will outlive any one person's role, such as a sha
 **GitHub**
 
 1. Sign up at https://github.com and turn on two-factor sign-in.
-2. Create a new **private** repository named `rowing-water-map`. Leave it empty: no README, license or .gitignore.
+2. Create a new repository named `rowing-water-map`, public or private. Leave it empty: no README, license or .gitignore.
 3. Under the repository's **Settings → Collaborators**, add the same person from our team.
 
 ## Step 2. We set up storage and upload the code (about 30 minutes)
 
 Done by someone on our team, with Node 20 or later.
 
-1. Accept both invitations. Then copy the code from our team's private GitHub repository and work in that folder for the rest of this step and step 4:
+1. Accept both invitations. Then copy the code from our team's GitHub repository and work in that folder for the rest of this step and step 4:
 
    ```bash
    git clone https://github.com/HungryJackey/rowing-water-map.git && cd rowing-water-map

@@ -1,0 +1,48 @@
+# Rebuilds the map's data about every 30 minutes and saves it to Cloudflare Workers KV, where the map's
+# Worker reads it. This is the work Pravaek V2's site and the Rowers for Water collector used to do for us.
+#
+# Needs, in this repository's Settings > Secrets and variables > Actions:
+#   secret   CLOUDFLARE_API_TOKEN   a Cloudflare API token with Account > Workers KV Storage > Edit
+#   variable CLOUDFLARE_ACCOUNT_ID  the Cloudflare account the map runs in
+#   variable KV_NAMESPACE_ID        the same id as kv_namespaces in wrangler.jsonc
+# and, once R4HW's club report form exists (docs/club-reports.md), two optional variables:
+#   variable CLUB_REPORT_FORM       the form's pre-filled link, with CLUBID and CLUBNAME in it
+#   variable CLUB_REPORTS_CSV       the published CSV link of the sheet's Public tab
+#
+# Each run takes about a minute. In a private repository on GitHub's free plan that is ~1,500 of the 2,000
+# included minutes a month. GitHub may start scheduled runs late; the map shows colors as current for two
+# hours after each run, then gray.
+name: Refresh map data
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch: {}
+
+concurrency:
+  group: refresh-data
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    # Skipped until R4HW's settings are in place (docs/handover.md, step 3), so a copy of this
+    # repository without them doesn't fail every 30 minutes.
+    if: ${{ vars.KV_NAMESPACE_ID != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and save the map's data
+        run: node backend/publish.mjs --to kv
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+          KV_NAMESPACE_ID: ${{ vars.KV_NAMESPACE_ID }}
+          CLUB_REPORT_FORM: ${{ vars.CLUB_REPORT_FORM }}
+          CLUB_REPORTS_CSV: ${{ vars.CLUB_REPORTS_CSV }}

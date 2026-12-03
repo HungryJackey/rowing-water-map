@@ -1,0 +1,21 @@
+{
+  // A temporary demo link on the capstone team's Cloudflare account (27 Nov 2026): the map running on its own
+  // backend (backend/, worker/api.js), with no calls to Pravaek's site. Its data was loaded once from a laptop
+  //   node backend/publish.mjs --to local
+  //   npx wrangler@4.86.0 kv bulk put backend/out/kv-bulk.json --namespace-id <id below> --remote
+  // and is not refreshed, so about 2 hours later the map says the water status is out of date.
+  // Deploy with: npx wrangler@4.86.0 deploy --config deploy/wrangler.standalone.jsonc
+  // Delete this Worker and its KV namespace at the handover (docs/handover.md, step 6).
+  // Paths are relative to this file.
+  "name": "rowing-conditions-standalone",
+  "main": "../worker/index.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "../dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "kv_namespaces": [{ "binding": "DATA", "id": "f0337a4b79ee4d758bd99ee1d20393fd" }]
+}

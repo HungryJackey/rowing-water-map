@@ -1,0 +1,12 @@
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://tiles.openfreemap.org https://mesonet.agron.iastate.edu https://mapservices.weather.noaa.gov https://hydro.nationalmap.gov https://gispub.epa.gov; font-src 'self'; connect-src 'self' https://tiles.openfreemap.org https://mesonet.agron.iastate.edu https://mapservices.weather.noaa.gov https://hydro.nationalmap.gov https://gispub.epa.gov https://api.open-meteo.com https://geocoding-api.open-meteo.com https://api.weather.gov https://api.waterdata.usgs.gov; worker-src 'self' blob:; child-src blob:; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self' https://rowersforwater.org https://www.rowersforwater.org https://*.squarespace.com
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: geolocation=(self), camera=(), microphone=()
+  X-Robots-Tag: noindex
+
+/sw.js
+  Cache-Control: no-cache
+
+/vendor/*
+  Cache-Control: public, max-age=86400

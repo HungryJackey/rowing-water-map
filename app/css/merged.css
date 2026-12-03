@@ -1,0 +1,118 @@
+/* Merged map additions. css/app.css is the Outlook stylesheet, unchanged. This file only styles the Pravaek V2
+   sections (water status, connections, tides, air quality, take action) with the same tokens and shapes. */
+
+/* Water status band: a thin tone edge on Outlook's .band, so the colour is never the only signal (icon + words). */
+.club-status.status-ok { box-shadow: inset 4px 0 0 var(--ok); }
+.club-status.status-caution { box-shadow: inset 4px 0 0 var(--caution); }
+.club-status.status-avoid { box-shadow: inset 4px 0 0 var(--avoid); }
+.club-status.status-unknown { box-shadow: inset 4px 0 0 var(--unknown); }
+
+/* Status tag in lists: Outlook .tag with a tone dot. */
+.tone-tag { display: inline-flex; align-items: center; gap: 6px; background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.500px var(--line); }
+.tone-tag::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--t); box-shadow: 0 0 0 1.500px #fff, 0 0 0 2.500px var(--t); }
+
+/* Source connections: a small kind marker in the evidence-row slot. */
+.conn-kind { width: 12px; height: 12px; margin: 5px 6px 0 4px; border-radius: 3px; flex: none; background: var(--context); }
+.conn-kind.kind-official-advisory { background: var(--navy); border-radius: 50%; }
+.conn-kind.kind-measured { background: var(--context); }
+.conn-kind.kind-predicted { background: var(--tan); }
+.conn-kind.kind-weather { background: var(--blue); opacity: .55; }
+.conn-kind.kind-report { background: none; border: 2px solid var(--context); }
+
+/* Air quality: AirNow's official colour in a badge, with the number and category in words. */
+.aqi-row { display: flex; gap: 12px; align-items: center; }
+.aqi-badge { min-width: 52px; height: 44px; padding: 0 10px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; font: 400 20px/1 var(--display); background: var(--aqi); color: var(--aqi-ink); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); }
+.aqi-row b { display: block; }
+
+/* Tide curve reuses the rain-chart frame. */
+.tide-chart svg { overflow: visible; }
+
+/* Take action message box */
+.action-message { width: 100%; margin-top: 6px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--sand-soft); font: 500 14px/1.45 var(--text); color: var(--ink); resize: vertical; }
+.action-message:focus { outline: 0; box-shadow: 0 0 0 2px var(--blue); }
+
+/* ---- Conditions version (client feedback, Nov 2026) ---- */
+/* A Pravaek V2 reading without an agency flag: neutral blue edge, never a safety colour. */
+.club-status.status-context { box-shadow: inset 4px 0 0 var(--context); }
+
+/* Conditions block: facts in the Outlook stat grid, one neutral colour throughout. */
+.cond-day { margin: 0 0 2px; font-size: 15px; color: var(--navy); }
+.cond-when { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
+.cond-notes { list-style: disc; padding-left: 18px; margin: 10px 0 0; font-size: 14px; }
+.cond-notes li { padding: 2px 0; }
+.wday .wd-rain { font-size: 11px; color: var(--muted); }
+.wday .wd-flag { font-size: 10px; font-weight: 700; color: var(--navy); text-transform: uppercase; letter-spacing: .02em; }
+.hour-table th, .hour-table td { padding: 4px 6px; font-size: 12.5px; text-align: left; }
+.elsewhere { align-items: center; flex-wrap: wrap; gap: 6px; }
+.disclaimer { font-size: 13px; color: var(--ink); padding: 10px 12px; border: 1px solid var(--line); margin-top: 12px; }
+.mini-cond { display: block; font-size: 12.5px; font-weight: 600; margin-top: 4px; color: var(--muted); }
+
+/* First-visit card */
+.welcome { margin: 4px 0 16px; box-shadow: inset 4px 0 0 var(--navy); }
+.welcome p { font-size: 14px; }
+
+/* Folded weather and source sections: the summary reads like a section heading. */
+details.fold > summary { cursor: pointer; font: 400 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: -.02em; color: var(--blue); padding: 4px 0; }
+details.fold .sub-section { margin-top: 14px; }
+details.fold .sub-section h4 { font-size: 14px; margin: 0 0 6px; color: var(--navy); }
+
+/* Embedded in rowersforwater.org (?embed=1): the host page carries the name and the action link. */
+.embed .brand, .embed .top-cta { display: none; }
+
+/* ---- Accounts prototype (js/account.js): sign-in, registration, account and admin pages ---- */
+/* Same shapes as rowersforwater.org: pill buttons, sand fields, Archivo Black for headings and codes. */
+.account-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 16px 0 10px; border-radius: 300px; color: var(--blue); background: #fff; font: 600 14px/1 var(--text); text-transform: uppercase; text-decoration: none; box-shadow: inset 0 0 0 2px var(--blue); white-space: nowrap; flex: none; }
+.account-btn[hidden] { display: none; }
+.account-btn:hover { background: var(--sand-soft); }
+.account-btn .ico { width: 20px; height: 20px; }
+.account-btn:has(.avatar) { padding-left: 4px; text-transform: none; font-size: 15px; font-weight: 700; }
+.avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: inline-flex; align-items: center; justify-content: center; font: 400 12px/1 var(--display); flex: none; }
+@media (max-width: 860px) {
+  .account-btn { width: 42px; height: 42px; min-height: 0; padding: 0; justify-content: center; }
+  .account-btn:has(.avatar) { padding: 0; box-shadow: none; }
+  .account-btn span:not(.avatar) { display: none; }
+  .account-btn .avatar { width: 38px; height: 38px; font-size: 13px; }
+}
+.form { margin-top: 18px; }
+.form-tight { margin-top: 0; }
+.form-tight .field-label:first-child { margin-top: 0; }
+.field-label { display: block; font-weight: 700; font-size: 13px; color: var(--navy); margin: 14px 0 6px; }
+.field { width: 100%; min-height: 46px; border: 0; border-radius: 12px; background: var(--sand-soft); padding: 0 14px; font: 500 16px/1.3 var(--text); color: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+textarea.field { padding: 10px 14px; resize: vertical; }
+.field:focus { outline: 0; box-shadow: 0 0 0 2px var(--blue); }
+.field[aria-invalid="true"] { box-shadow: 0 0 0 2px var(--avoid); }
+.field::placeholder { color: #6e6a64; }
+.code-field { font: 400 26px/1 var(--display); letter-spacing: .3em; text-align: center; max-width: 230px; }
+.form-error { color: var(--avoid); font-size: 13.5px; font-weight: 700; margin-top: 10px; }
+.form-error:empty { display: none; }
+.form > .pill, .form-actions { margin-top: 18px; }
+.choice { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; min-width: 0; }
+.choice legend { font-weight: 700; font-size: 13px; color: var(--navy); padding: 0; margin-bottom: 6px; }
+.choice-card { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 2px var(--line); cursor: pointer; }
+.choice-card:has(input:checked) { background: var(--sand-soft); box-shadow: inset 0 0 0 2px var(--blue); }
+.choice-card input, .check input { width: 18px; height: 18px; margin: 2px 0 0; accent-color: var(--blue); flex: none; }
+.choice-card b { display: block; }
+.choice-card small { display: block; color: var(--muted); font-size: 13px; line-height: 1.35; margin-top: 2px; }
+.check { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; margin-top: 18px; cursor: pointer; }
+.proto-note { background: var(--sand-soft); box-shadow: inset 4px 0 0 var(--gold); padding: 10px 12px 10px 16px; font-size: 13.5px; margin-top: 14px; }
+.code-show { font: 400 19px/1 var(--display); letter-spacing: .1em; color: var(--navy); margin-left: 4px; white-space: nowrap; }
+.flash { display: flex; gap: 8px; align-items: center; background: var(--navy); color: #fff; padding: 10px 14px; margin-top: 14px; font-weight: 600; font-size: 14px; }
+.flash .ico { width: 18px; height: 18px; }
+.mt-s { margin-top: 6px; }
+.crumbs { font-size: 13px; font-weight: 600; color: var(--muted); }
+.admin-nav { margin-top: 16px; }
+a.chip { display: inline-flex; align-items: center; text-decoration: none; }
+a.chip[aria-current="page"] { background: var(--blue); color: #fff; }
+.count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; margin-left: 6px; border-radius: 300px; background: var(--gold); color: #1a1a1a; font-size: 12px; }
+.review-row { border-top: 1px solid var(--line); padding: 12px 0; }
+.review-row > .row { margin-top: 10px; }
+.health-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; border-top: 1px solid var(--line); padding: 7px 0; font-size: 14px; }
+.health-row .tag { margin: 0; }
+.log-row { border-top: 1px solid var(--line); padding: 8px 0; font-size: 14px; }
+.log-row time { display: block; font-size: 12.5px; color: var(--muted); }
+.notice-band { margin-top: 16px; box-shadow: inset 4px 0 0 var(--navy); }
+.staff-band { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 8px 8px 8px 14px; background: var(--sand-soft); font-weight: 700; color: var(--navy); font-size: 13.5px; }
+.pick-cross { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; transform: translate(-50%, -50%); pointer-events: none; z-index: 6; }
+.pick-bar { position: absolute; top: 14px; left: 50%; transform: translateX(-50%); z-index: 7; background: #fff; border: 1px solid var(--line); padding: 10px 12px; width: max-content; max-width: calc(100% - 24px); }
+.pick-bar p { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+@media (max-width: 860px) { .pick-bar { left: 8px; right: 8px; top: 8px; width: auto; transform: none; } }

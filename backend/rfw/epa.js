@@ -1,0 +1,14 @@
+export const EPA_URL='https://www3.epa.gov/region1/buoys/charles/crbuoy.csv';
+export const EPA_SOURCE='https://www.epa.gov/charlesriver/live-water-quality-data-lower-charles-river';
+export const EPA_STATION='EPA-CHARLES-MOS';
+const header='date,time edt,temp c,spcond (ms/cm),ph,do (mg/l),do (%),turbidity (fnu),chlorophyll (rfu),phycocyanin (rfu),est. cyano (cells/ml),est.chl a (ug/l)';
+const fields=[['Temperature','°C'],['Specific conductance','mS/cm'],['pH','standard units'],['Dissolved oxygen','mg/L'],['Dissolved oxygen saturation','%'],['Turbidity','FNU'],['Chlorophyll fluorescence','RFU'],['Phycocyanin fluorescence','RFU'],['Estimated cyanobacteria','cells/mL'],['Estimated chlorophyll a','µg/L']];
+export function parseEPA(csv,at=Date.now()){
+ const lines=csv.trim().split(/\r?\n/);if(lines.shift()?.trim().toLowerCase()!==header)throw new Error('EPA CSV schema or timezone changed');
+ const rows=lines.filter(l=>l.trim()).map(l=>{const c=l.trim().split(',');if(c.length!==12)throw new Error('EPA CSV column count changed');const d=c[0].match(/^(\d{2})\/(\d{2})\/(\d{4})$/),t=c[1].match(/^(\d{2}):(\d{2})$/);if(!d||!t||+t[1]>23||+t[2]>59)throw new Error('Invalid EPA timestamp');
+ // The source explicitly labels time EDT: retain that fixed UTC-04 offset, not assumed DST.
+ const stamp=`${d[3]}-${d[1]}-${d[2]}T${t[1]}:${t[2]}:00-04:00`,ms=Date.parse(stamp);if(!Number.isFinite(ms)||ms>at+300000)throw new Error('Invalid/future EPA timestamp');return {c,ms,stamp:new Date(ms).toISOString()};}).sort((a,b)=>b.ms-a.ms);
+ if(!rows.length)throw new Error('EPA CSV empty');const latest=rows[0],recent=at-latest.ms<=3600000;
+ const measurements=fields.map(([parameter,unit],i)=>{const cell=latest.c[i+2].trim(),value=cell!==''&&/^-?(?:\d+\.?\d*|\.\d+)$/.test(cell)?Number(cell):null;return {site_id:'charles',source_id:'charles_epa',station_id:EPA_STATION,station:'EPA buoy near Museum of Science',parameter,unit,value,observed_utc:latest.stamp,observed_label:latest.c[0]+' '+latest.c[1]+' EDT',retrieved_utc:new Date(at).toISOString(),dashboard_class:value===null||!recent?'unknown':'context',qc_final:'Preliminary; unreviewed',source:EPA_SOURCE,depth_m:1,interpretation:i>=8?'EPA model estimate; not a laboratory cell count or toxin concentration':'Environmental sensor measurement; not a bacteria or toxin test'};});
+ return {measurements,observed_at:latest.stamp,observed_label:latest.c[0]+' '+latest.c[1]+' EDT',stations:[{site_id:'charles',station_id:EPA_STATION,name:'EPA buoy near Museum of Science',latitude:42.367,longitude:-71.073,color:recent?'blue':'grey',observed_at:latest.stamp,source:EPA_SOURCE,location_basis:'Approximate map position near Museum of Science; exact buoy coordinates not supplied by this CSV',notes:'One-meter depth; preliminary sensor data; approximate map position.'}]};
+}

@@ -1,0 +1,7 @@
+export function parseRivercast(html,now=Date.now()){
+ const section=html.split('Current RiverCast')[1]?.split('Safety Notice')[0];if(!section)throw Error('Current forecast missing');
+ const rating=section.match(/class=["'][^"']*rc-badge-(green|yellow|red)[^"']*["'][^>]*>\s*(Green|Yellow|Red)\s*</i);if(!rating||rating[1].toLowerCase()!==rating[2].toLowerCase())throw Error('Forecast rating unverified');
+ const text=section.replace(/<[^>]*>/g,' ').replace(/&nbsp;/g,' ').replace(/\s+/g,' ');const m=text.match(/(\d{1,2})\/(\d{1,2})\/(\d{4})\s+(?:at\s+)?(\d{1,2}):(\d{2})\s*(AM|PM)/i);if(!m)throw Error('Forecast date missing');
+ const hr=+m[4]%12+(m[6].toUpperCase()==='PM'?12:0),base=Date.UTC(+m[3],+m[1]-1,+m[2],hr,+m[5]);let t=base;const formatter=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});for(let i=0;i<2;i++){const p=Object.fromEntries(formatter.formatToParts(t).map(p=>[p.type,p.value]));const represented=Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute);t+=base-represented;}if(!Number.isFinite(t)||t>now+300000)throw Error('Forecast date invalid');
+ return {rating:rating[1].toLowerCase(),observed_at:new Date(t).toISOString(),retrieved_at:new Date(now).toISOString(),state:now-t>28*3600000?'stale':'ok',source:'https://www.phillyrivercast.org/',scope:'Schuylkill River between Flat Rock Dam and Fairmount Dam; a modeled forecast, not a laboratory measurement.'};
+}

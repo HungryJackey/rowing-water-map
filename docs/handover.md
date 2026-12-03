@@ -129,6 +129,10 @@ Do these in order, so nothing is deleted from the wrong account.
    npx wrangler@4.86.0 kv namespace delete --namespace-id f0337a4b79ee4d758bd99ee1d20393fd
    ```
 
+3. Since 3 Dec 2026 our team's GitHub repository has run the data job for the demo. Stop it before or right after deleting the demo's data store. Otherwise it fails every 30 minutes and emails us each time.
+   - In that repository, open **Settings → Secrets and variables → Actions**. On the **Variables** tab, delete `KV_NAMESPACE_ID`, and the job skips from then on. On the **Secrets** tab, delete `CLOUDFLARE_API_TOKEN`.
+   - In Cloudflare, under **My Profile → API Tokens**, delete the token named "Rowing map data job (demo)".
+
 Anyone who saved the old address gets an error after this, so do it only once the Squarespace page shows the new one.
 
 ## If something looks wrong later

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Rowers for Healthy Watersheds · Rowing Water Map</title>
+<meta name="description" content="Public water-quality and weather data for U.S. rowing clubs and regattas, with the source for every figure. A capstone prototype for Rowers for Healthy Watersheds.">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Rowing Water">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preload" href="vendor/fonts/archivo-black.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="vendor/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+<link rel="stylesheet" href="css/merged.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M9 4 3 6.5v13.5l6-2.5 6 2.5 6-2.5V3.500L15 6 9 4Zm0 0v13.500m6-11.500v13.500" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4m0 1h12l-3 4 3 4H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-oar" viewBox="0 0 24 24"><path d="m4 20 11-11m0 0c1-3 3-5 5-5 0 2-2 4-5 5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4h9a4 4 0 0 1 4 4v12H9a4 4 0 0 1-4-4V4Zm0 12a4 4 0 0 1 4-3h9" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="1.500" fill="currentColor"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.500" fill="none" stroke="currentColor" stroke-width="2"/><path d="m16 16 5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m14 5-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.900l-5.300 2.800 1.100-5.900-4.300-4.100 5.900-.800L12 3.500Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-star-on" viewBox="0 0 24 24"><path d="m12 3.500 2.600 5.400 5.900.800-4.300 4.100 1.100 5.900L12 16.900l-5.300 2.800 1.100-5.900-4.300-4.100 5.900-.800L12 3.500Z" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V4m0 0L8 8m4-4 4 4M5 13v7h14v-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><path d="M4 7h16v13H4zM4 11h16M8 4v4m8-4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 5H5v14h14v-4M13 5h6v6m0-6-9 9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.500" r="2.500" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.500 4.500 4.500L19 7.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 4v10m0 4.500v.500" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><path d="M8.500 9a3.500 3.500 0 1 1 5.200 3c-1 .600-1.700 1.300-1.700 2.500m0 4v.500" fill="none" stroke="currentColor" stroke-width="2.600" stroke-linecap="round"/></symbol>
+    <symbol id="i-wave" viewBox="0 0 24 24"><path d="M3 13c3-3 6-3 9 0s6 3 9 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M4.5 20.5c1.200-3.800 4-5.800 7.500-5.800s6.300 2 7.500 5.800" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m0 0-4-4m4 4 4-4M5 20h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#panel-body">Skip to content</a>
+
+<header class="topbar">
+  <a class="brand" href="#/map" aria-label="Rowers for Healthy Watersheds, map home">
+    <img class="brand-mark" src="icons/mark.png" width="40" height="40" alt="">
+    <span class="brand-word">Rowers for Healthy Watersheds</span>
+  </a>
+  <form class="search" id="search-form" role="search" autocomplete="off">
+    <svg class="ico" aria-hidden="true"><use href="#i-search"/></svg>
+    <label class="sr" for="search">Search a club, regatta, city or ZIP code</label>
+    <input id="search" type="search" placeholder="Club, regatta, city or ZIP" enterkeyhint="search">
+    <div id="search-results" class="search-results" hidden role="listbox" aria-label="Search results"></div>
+  </form>
+  <nav class="tabs" aria-label="Sections">
+    <a href="#/map" data-tab="map">Map</a>
+    <a href="#/regattas" data-tab="regattas">Regattas</a>
+    <a href="#/clubs" data-tab="clubs">Clubs</a>
+    <a href="#/guide" data-tab="guide">Guide</a>
+  </nav>
+  <a class="account-btn" id="account-btn" href="#/sign-in" hidden><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg><span>Sign in</span></a>
+  <a class="pill top-cta" href="https://rowersforwater.org/action" target="_blank" rel="noopener">Take action</a>
+</header>
+
+<div id="status-banner" class="banner" role="status" hidden></div>
+
+<main class="stage">
+  <aside id="panel" class="panel" data-snap="half" aria-label="Map panel">
+    <button id="sheet-handle" class="sheet-handle" type="button" aria-label="Resize panel"><span></span></button>
+    <div id="panel-body" class="panel-body" tabindex="-1"></div>
+    <div id="detail" class="detail" hidden></div>
+  </aside>
+
+  <section class="map-wrap" aria-label="Map of rowing clubs, regattas and water conditions">
+    <div id="map"></div>
+    <div id="rainbar" class="rainbar" hidden></div>
+    <div class="map-tools">
+      <button id="btn-locate" class="tool" type="button" aria-label="Show my location" title="Near me"><svg class="ico"><use href="#i-locate"/></svg></button>
+      <button id="btn-usa" class="tool tool-text" type="button" aria-label="Show the whole United States" title="USA overview">USA</button>
+    </div>
+    <div id="map-note" class="map-note" hidden role="status"></div>
+  </section>
+</main>
+
+<nav class="bottom-nav" aria-label="Sections">
+  <a href="#/map" data-tab="map"><svg class="ico"><use href="#i-map"/></svg><span>Map</span></a>
+  <a href="#/regattas" data-tab="regattas"><svg class="ico"><use href="#i-flag"/></svg><span>Regattas</span></a>
+  <a href="#/clubs" data-tab="clubs"><svg class="ico"><use href="#i-oar"/></svg><span>Clubs</span></a>
+  <a href="#/guide" data-tab="guide"><svg class="ico"><use href="#i-book"/></svg><span>Guide</span></a>
+</nav>
+
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

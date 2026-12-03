@@ -17,7 +17,7 @@ Both links run on our team's Cloudflare account and come down at the end of the 
 | Try the sign-in and admin prototype | `docs/accounts-prototype.md` |
 | Change the code | [For developers](#for-developers) below |
 
-## What Lauren can do next
+## R4HW Water Map Next Steps
 
 Four things are left with R4HW. The first has a deadline, the end of the project. The others can wait until R4HW is ready.
 

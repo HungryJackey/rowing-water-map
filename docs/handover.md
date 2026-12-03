@@ -45,9 +45,14 @@ Use an R4HW email address that will outlive any one person's role, such as a sha
 
 ## Step 2. We set up storage and upload the code (about 30 minutes)
 
-Done by someone on our team, in this folder, with Node 20 or later.
+Done by someone on our team, with Node 20 or later.
 
-1. Accept both invitations.
+1. Accept both invitations. Then copy the code from our team's private GitHub repository and work in that folder for the rest of this step and step 4:
+
+   ```bash
+   git clone https://github.com/HungryJackey/rowing-water-map.git && cd rowing-water-map
+   ```
+
 2. Sign in to Cloudflare and copy R4HW's account ID from the list `whoami` prints:
 
    ```bash
@@ -64,7 +69,7 @@ Done by someone on our team, in this folder, with Node 20 or later.
    CLOUDFLARE_ACCOUNT_ID=<R4HW account ID> npx wrangler@4.86.0 kv namespace create rowing-conditions-data
    ```
 
-4. Commit the `wrangler.jsonc` change, then push the code to R4HW's repository. The folder is already a git repository, also kept in our team's private repository on GitHub, so R4HW's becomes a second remote. `.gitignore` already leaves out built and local files.
+4. Commit the `wrangler.jsonc` change, then push the code to R4HW's repository as a second remote. `.gitignore` already leaves out built and local files.
 
    ```bash
    git add wrangler.jsonc && git commit -m "R4HW data store"

@@ -1,0 +1,22 @@
+{
+  // A NEW Worker of its own: the conditions version (client feedback, Nov 2026). It shares no name, route or
+  // files with rowing-v2-outlook, rowing-outlook, rowing-water-map or rowing-water-map-v3, so deploying it
+  // cannot change them.
+  "name": "rowing-conditions",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-04-01",
+  "workers_dev": true,
+  "assets": {
+    "directory": "dist",
+    "binding": "ASSETS",
+    // Any path that is not a file returns index.html. The app routes with #/ addresses, so links always open the app.
+    "not_found_handling": "single-page-application",
+    // /api/* must reach worker/index.js, never the index.html fallback.
+    "run_worker_first": ["/api/*"]
+  },
+  // What the scheduled job (backend/publish.mjs, run by .github/workflows/refresh-data.yml) stores for the
+  // Worker to hand out. The id belongs to one Cloudflare account: create the namespace with
+  //   npx wrangler@4.86.0 kv namespace create rowing-conditions-data
+  // and paste the id it prints here and into the GitHub variable KV_NAMESPACE_ID. Local dev works with any id.
+  "kv_namespaces": [{ "binding": "DATA", "id": "REPLACE_WITH_KV_NAMESPACE_ID" }]
+}

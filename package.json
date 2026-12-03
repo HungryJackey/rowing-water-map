@@ -1,0 +1,15 @@
+{
+  "name": "rowing-conditions-map",
+  "private": true,
+  "type": "module",
+  "description": "Conditions version of the merged rowing map: no rowing call, colour only for agency flags, water quality first. A separate Cloudflare Worker.",
+  "scripts": {
+    "data": "node scripts/refresh_data.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test tests/",
+    "dev": "node scripts/build.mjs && npx wrangler@4.86.0 dev --port 8795",
+    "data:local": "node backend/publish.mjs --to local && npx wrangler@4.86.0 kv bulk put backend/out/kv-bulk.json --binding DATA --local",
+    "publish": "node backend/publish.mjs --to kv",
+    "deploy": "node scripts/preflight.mjs && node scripts/build.mjs && node --test tests/ && npx wrangler@4.86.0 deploy"
+  }
+}

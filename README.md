@@ -26,7 +26,7 @@ Four things are left with R4HW. The first has a deadline, the end of the project
 - **Move it to R4HW's own accounts (our recommendation).** R4HW opens a free Cloudflare account and a free GitHub account, and one of us moves the map into them. It takes about an hour and a half, split between Lauren and us, and costs nothing. After that, the map refreshes its data every 30 minutes without anyone doing anything. Steps: [`docs/handover.md`](docs/handover.md).
 - **Leave it.** Both links stop working when we take our copies down. The code stays in this repository, so anyone can set it up later with the same steps.
 
-Before the move, check with two code owners: Pravaek's team and the owner of the Rowers for Water data collector. [`docs/handover.md`](docs/handover.md) explains why, under "Before you start".
+All the code belongs to our capstone team, with Jackey and Pravaek contributing parts, so R4HW can run its own copy. One link on the team's earlier site has to change first. [`docs/handover.md`](docs/handover.md) explains it under "Before you start".
 
 ### 2. Put the map on rowersforwater.org
 

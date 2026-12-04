@@ -9,12 +9,12 @@ A map of U.S. rowing clubs and regattas that shows the public water-quality data
 
 Both links run on our team's Cloudflare account and come down at the end of the project. To keep the map running, see section 1 below. The map is unlisted: a `noindex` header and `robots.txt` keep it out of search engines.
 
-| If you want to | Read |
+| If you want to | Step-by-step guide |
 | --- | --- |
-| Put the map on rowersforwater.org | `docs/squarespace-embed.md` |
-| Move the map to R4HW's own accounts so it keeps running | `docs/handover.md` |
-| Collect water tests from clubs | `docs/club-reports.md` |
-| Try the sign-in and admin prototype | `docs/accounts-prototype.md` |
+| Put the map on rowersforwater.org | [`docs/squarespace-embed.md`](docs/squarespace-embed.md) |
+| Move the map to R4HW's own accounts so it keeps running | [`docs/handover.md`](docs/handover.md) |
+| Collect water tests from clubs | [`docs/club-reports.md`](docs/club-reports.md) |
+| Try the sign-in and admin prototype | [`docs/accounts-prototype.md`](docs/accounts-prototype.md) |
 | Change the code | [For developers](#for-developers) below |
 
 ## R4HW Water Map Next Steps
@@ -23,16 +23,16 @@ Four things are left with R4HW. The first has a deadline, the end of the project
 
 ### 1. Decide who runs the map after the project
 
-- **Move it to R4HW's own accounts (our recommendation).** R4HW opens a free Cloudflare account and a free GitHub account, and one of us moves the map into them. It takes about an hour and a half, split between Lauren and us, and costs nothing. After that, the map refreshes its data every 30 minutes without anyone doing anything. Steps: `docs/handover.md`.
+- **Move it to R4HW's own accounts (our recommendation).** R4HW opens a free Cloudflare account and a free GitHub account, and one of us moves the map into them. It takes about an hour and a half, split between Lauren and us, and costs nothing. After that, the map refreshes its data every 30 minutes without anyone doing anything. Steps: [`docs/handover.md`](docs/handover.md).
 - **Leave it.** Both links stop working when we take our copies down. The code stays in this repository, so anyone can set it up later with the same steps.
 
-Before the move, check with two code owners: Pravaek's team and the owner of the Rowers for Water data collector. `docs/handover.md` explains why, under "Before you start".
+Before the move, check with two code owners: Pravaek's team and the owner of the Rowers for Water data collector. [`docs/handover.md`](docs/handover.md) explains why, under "Before you start".
 
 ### 2. Put the map on rowersforwater.org
 
 We haven't added the map to the website. Whoever edits the Squarespace site can do it in about 10 minutes, in one of two ways:
 
-- **Show it inside a page.** Paste the code from `docs/squarespace-embed.md` into a Code block. Visitors use the map without leaving rowersforwater.org, and any change to the map shows up there by itself. The code points at our team's address until the map moves (section 1). After the move, change the address in the code.
+- **Show it inside a page.** Paste the code from [`docs/squarespace-embed.md`](docs/squarespace-embed.md) into a Code block. Visitors use the map without leaving rowersforwater.org, and any change to the map shows up there by itself. The code points at our team's address until the map moves (section 1). After the move, change the address in the code.
 - **Link to it.** Add a button or menu item that opens the map's address. This works on any Squarespace plan, and visitors get the full screen on a phone.
 
 Either way:
@@ -44,15 +44,15 @@ Either way:
 
 The prototype shows the screens a real system would need. Club members register and report a water test. Staff review new accounts, approve tests and fix club pins. It can't run R4HW's accounts, because everything stays in the browser it was entered in. Three options:
 
-- **Hide it on the public map.** Build with `ACCOUNTS_PROTOTYPE=0`, and the Sign in button disappears (`docs/handover.md`, step 4). We suggest this until a real version exists. Otherwise visitors may register and expect R4HW to see what they send.
+- **Hide it on the public map.** Build with `ACCOUNTS_PROTOTYPE=0`, and the Sign in button disappears ([`docs/handover.md`](docs/handover.md), step 4). We suggest this until a real version exists. Otherwise visitors may register and expect R4HW to see what they send.
 - **Keep it as a demo.** Use it to show clubs, funders or a developer what accounts could look like.
-- **Build the real version.** Staff sign in through Cloudflare Access with a one-time code sent by email. It's free for up to 50 people, though Cloudflare asks for a card on file. Add club accounts once clubs ask for them. This needs a developer. The plan is in `docs/accounts-prototype.md`, under "How the real version would work".
+- **Build the real version.** Staff sign in through Cloudflare Access with a one-time code sent by email. It's free for up to 50 people, though Cloudflare asks for a card on file. Add club accounts once clubs ask for them. This needs a developer. The plan is in [`docs/accounts-prototype.md`](docs/accounts-prototype.md), under "How the real version would work".
 
 ### 4. Get more clubs testing their water
 
 Most clubs on the map have no public water sample or sensor within 5 miles. On 24 Nov 2026, 218 of 1,243 clubs had one. The map can't close that gap itself. New data comes from clubs that test and from groups that already sample. In the client meeting Lauren said having less data is fine, because it "demonstrates the need for partners." Ways to start, from least work to most:
 
-- **Turn on the club report form.** It's a Google Form and sheet in R4HW's Google account, and setup takes about 30 minutes (`docs/club-reports.md`). Clubs send their results without an account. Someone at R4HW approves each one, and approved results appear on the club's page under the club's name. They never change a pin's color. The same form lets a club with no results ask about starting to test. Set it up after the move in section 1, because the map's data job reads the form's sheet.
+- **Turn on the club report form.** It's a Google Form and sheet in R4HW's Google account, and setup takes about 30 minutes ([`docs/club-reports.md`](docs/club-reports.md)). Clubs send their results without an account. Someone at R4HW approves each one, and approved results appear on the club's page under the club's name. They never change a pin's color. The same form lets a club with no results ask about starting to test. Set it up after the move in section 1, because the map's data job reads the form's sheet.
 - **Give "Get involved" a page about testing.** The Guide's "Help fill the gaps" section asks clubs to test their water and sends them to rowersforwater.org/action. When we checked on 30 Nov 2026, that page didn't mention water testing. A short page could cover:
   - what to test: the bacteria EPA's recreational water criteria use, E. coli or enterococci in fresh water and enterococci in salt water;
   - where to send a sample: a certified lab, or a field test kit;

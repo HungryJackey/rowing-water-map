@@ -14,7 +14,7 @@ The move takes about an hour and a half, split between Lauren and us. For visito
 ## What R4HW will own
 
 - **A free Cloudflare account** with the map (a Worker named `rowing-conditions`) and its data store (a KV namespace named `rowing-conditions-data`).
-- **A free GitHub account** with a repository holding this folder, and the job "Refresh map data" in it. The repository can be public or private: on 3 December 2026 Pravaek agreed that the copy of his code can be public, and our team's copy is public.
+- **A free GitHub account** with a repository holding this folder, and the job "Refresh map data" in it. The repository can be public or private. Our team's copy has been public since 3 December 2026.
 
 Day to day there is nothing to do. If a job run fails, GitHub emails the account that owns the workflow. If the job stops for more than two hours, club pins turn gray rather than showing an old color, and the rest of the map keeps working.
 
@@ -23,10 +23,11 @@ Day to day there is nothing to do. If a job run fails, GitHub emails the account
 - **Cloudflare (free plan).** Loading the map's pages is unlimited. Its data requests count toward 100,000 a day. The data store allows 1,000 writes a day, and the job uses about 450 to 650.
 - **GitHub (free plan).** The job runs 48 times a day at about a minute each, roughly 1,500 minutes a month. A public repository doesn't count job minutes. A private one includes 2,000 a month.
 
-## Before you start: check with the code's owners
+## Before you start
 
-- **Pravaek's team.** Their handoff offers independent hosting. Tell them R4HW will run its own copy. Also tell them their regatta calendar names our old map (`rowing-water-map.rowing-water-map.workers.dev`) as its source, and that address goes away in step 6.
-- **The Rowers for Water collector's owner** (the site at `rowing-conditions-snapshot.riversroots125.chatgpt.site`). Its README asks contributors not to set up a replacement site, so get the owner's agreement before R4HW runs this copy.
+All of this code belongs to our capstone team. That includes the map, its data job, and the code the job reuses from the team's two earlier sites: Pravaek V2's water map and the Rowers for Water collector. Jackey and Pravaek contributed parts of it. Handing it to R4HW is the team's decision, so R4HW doesn't need anyone else's agreement to run its own copy.
+
+One link has to change first. The regatta calendar on Pravaek V2's site (`r4hw-water-map.riversroots125.chatgpt.site`) reads from our old map (`rowing-water-map.rowing-water-map.workers.dev`), and that address goes away in step 6. Pravaek should change the calendar's source before then.
 
 ## Step 1. Lauren creates two accounts (about 20 minutes)
 

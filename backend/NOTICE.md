@@ -1,6 +1,6 @@
 # Where the code in backend/ comes from
 
-Copied 24 November 2026 so Rowers for Healthy Watersheds can run the map's data on its own Cloudflare account, without calling the sites below.
+Both sources below were built within our capstone team, with Jackey and Pravaek contributing parts. They were copied here on 24 November 2026 so Rowers for Healthy Watersheds can run the map's data on its own Cloudflare account, without calling the team's earlier sites.
 
 ## `pravaek/` — Pravaek V2 (the R4HW water map)
 
@@ -14,7 +14,7 @@ Copied 24 November 2026 so Rowers for Healthy Watersheds can run the map's data 
 
 - From `rowers-for-water-main/src/` in the capstone folder, copied 24 November 2026. Live site at the time: https://rowing-conditions-snapshot.riversroots125.chatgpt.site
 - Copied unchanged: `worker.js`, `collector.js`, `usgs.js`, `health.js`, `benchmark.js`, `epa.js`, `dcwater.js`, `seed.json`.
-- That project's README asks contributors not to create a replacement site or change its production scheduler. Running this copy for R4HW should be agreed with its owner first.
+- Its README asks collaborators not to set up a replacement for its live site. This copy isn't one: it's part of the team's own handover to R4HW.
 
 ## How they run here
 

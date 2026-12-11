@@ -2,14 +2,12 @@
 
 For Lauren, and for whoever does the technical steps. Prepared 24 November 2026.
 
-Today the map runs on our capstone team's Cloudflare account, and it gets club colors, water samples, regattas, tides, air quality and overflow reports from Pravaek's site. Both end with the project. After this move the map runs entirely on two free accounts that R4HW owns:
+Today the map runs on our capstone team's Cloudflare account, and it gets club colors, water samples, regattas, tides, air quality and overflow reports from Pravaek's site. Both end with the project. After this move the map will run entirely on two free accounts owned and managed by R4HW:
 
 - **Cloudflare** shows the map and stores its data.
-- **GitHub** keeps the code and runs a job every 30 minutes that rebuilds the data. The job uses copies of the code Pravaek's site and the Rowers for Water collector ran, so the map works the same way without either site.
+- **GitHub** maintains the code and runs a job every 30 minutes to update the data. The job uses copies of the code Pravaek's site and the Rowers for Water collector ran, so the embedded map will work the same way as the team’s prototype.
 
-The only link left to Pravaek's site is the "Club scorecard sign-in" button. Member accounts and uploaded lab reports live in Pravaek's database, which wasn't part of their handoff.
-
-The move takes about an hour and a half, split between Lauren and us. For visitors, the only change is the map's address, and on rowersforwater.org they won't see that either.
+The move will take about an hour and a half, and can be split between Lauren and the team.
 
 ## What R4HW will own
 

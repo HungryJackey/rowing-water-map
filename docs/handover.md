@@ -9,6 +9,8 @@ Today the map runs on our capstone team's Cloudflare account, and it gets club c
 
 The move will take about an hour and a half, and can be split between Lauren and the team.
 
+Prefer to stay in a web browser? [Part 9 of the illustrated guide](map-integration-guide.md#part-9-move-the-map-to-r4hws-own-cloudflare-and-github-about-1-hour-no-code) does steps 1 to 4 without a terminal, with a screenshot for each step.
+
 ## What R4HW will own
 
 - **A free Cloudflare account** with the map (a Worker named `rowing-conditions`) and its data store (a KV namespace named `rowing-conditions-data`).

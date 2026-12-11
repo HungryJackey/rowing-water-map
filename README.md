@@ -1,88 +1,73 @@
-# Rowing Water Map
+# Water Quality Map
 
-A map of U.S. rowing clubs and regattas that shows the public water-quality data near each one, with its source and date. Our capstone team built it for Rowers for Healthy Watersheds (R4HW) in fall 2026. This copy also has a prototype of sign-in, registration and staff admin. The prototype works only inside each visitor's own browser and sends nothing anywhere.
+The team created a prototype of a unified water quality map for R4HW, combining publicly available water quality and weather data with boathouse and regatta location points. Currently, this prototype runs on the team's Cloudflare account and is not embedded on R4HW's main website, [rowersforwater.org](https://rowersforwater.org). Additionally, the club registration and sign-in feature only works inside a visitor's browser: an account a visitor creates is saved only in that browser, and R4HW never receives it. This README links to step-by-step guides for embedding the map on R4HW's website, collecting water data from clubs, and adding a real sign-in feature later.
 
-| | |
-| --- | --- |
-| Demo with sign-in | https://rowing-conditions-standalone.rowing-water-map.workers.dev. Runs this code. Its data was loaded by hand, last on 28 Nov 2026, so club pins show as out of date. |
-| Current public map | https://rowing-conditions.rowing-water-map.workers.dev. The same map without the sign-in prototype. It gets its data from Pravaek's site. |
+**Table 1: Current prototypes**
 
-Both links run on our team's Cloudflare account and come down at the end of the project. To keep the map running, see section 1 below. The map is unlisted: a `noindex` header and `robots.txt` keep it out of search engines.
+| Prototype | Link |
+| :- | :- |
+| Current map, without the sign-in feature | [https://rowing-conditions.rowing-water-map.workers.dev](https://rowing-conditions.rowing-water-map.workers.dev/) |
+| Demo of the map with the sign-in feature | [https://rowing-conditions-standalone.rowing-water-map.workers.dev](https://rowing-conditions-standalone.rowing-water-map.workers.dev/). It runs the code in this repository. Its data was last loaded on 3 December 2026, so club pins show as out of date. |
 
-| If you want to | Step-by-step guide |
-| --- | --- |
-| Put the map on rowersforwater.org | [`docs/squarespace-embed.md`](docs/squarespace-embed.md) |
-| Move the map to R4HW's own accounts so it keeps running | [`docs/handover.md`](docs/handover.md) |
-| Collect water tests from clubs | [`docs/club-reports.md`](docs/club-reports.md) |
-| Try the sign-in and admin prototype | [`docs/accounts-prototype.md`](docs/accounts-prototype.md) |
-| Change the code | [For developers](#for-developers) below |
+Both links run on the team's Cloudflare account and stop working on 31 December 2026.
 
 ## R4HW Water Map Next Steps
 
-Four things are left with R4HW. The first has a deadline, the end of the project. The others can wait until R4HW is ready.
+**Table 2: Proposed next steps**
 
-### 1. Decide who runs the map after the project
+| Proposed next step | Step-by-step guide |
+| :- | :- |
+| Transfer map ownership to R4HW | [docs/handover.md](docs/handover.md) |
+| Add the map to rowersforwater.org | [docs/squarespace-embed.md](docs/squarespace-embed.md) |
+| Collect water data from clubs | [docs/club-reports.md](docs/club-reports.md) |
+| Add the sign-in and admin feature to the map | [docs/accounts-prototype.md](docs/accounts-prototype.md) |
+| Alter existing code (if needed) | [Alter existing code](#alter-existing-code-if-needed) below |
 
-- **Move it to R4HW's own accounts (our recommendation).** R4HW opens a free Cloudflare account and a free GitHub account, and one of us moves the map into them. It takes about an hour and a half, split between Lauren and us, and costs nothing. After that, the map refreshes its data every 30 minutes without anyone doing anything. Steps: [`docs/handover.md`](docs/handover.md).
-- **Leave it.** Both links stop working when we take our copies down. The code stays in this repository, so anyone can set it up later with the same steps.
+### Transfer map ownership to R4HW
 
-All the code belongs to our capstone team, with Jackey and Pravaek contributing parts, so R4HW can run its own copy. One link on the team's earlier site has to change first. [`docs/handover.md`](docs/handover.md) explains it under "Before you start".
+The most important next step is to move the existing map to R4HW's own accounts before 31 December 2026, when the team's copy stops working. To do this, R4HW opens a free Cloudflare account and a free GitHub account, and the map is transferred to them. Between Lauren and the team, this process should take about 90 minutes. Once transferred, the map will work as it does now, and its data will continue to refresh every 30 minutes. To do this, follow the steps in [docs/handover.md](docs/handover.md).
 
-### 2. Put the map on rowersforwater.org
+### Add the map to rowersforwater.org
 
-We haven't added the map to the website. Whoever edits the Squarespace site can do it in about 10 minutes, in one of two ways:
+After transferring ownership, adding the map to R4HW's existing Squarespace site should take about 10 minutes. This can be done in one of two ways, depending on R4HW's Squarespace plan and preference:
 
-- **Show it inside a page.** Paste the code from [`docs/squarespace-embed.md`](docs/squarespace-embed.md) into a Code block. Visitors use the map without leaving rowersforwater.org, and any change to the map shows up there by itself. The code points at our team's address until the map moves (section 1). After the move, change the address in the code.
-- **Link to it.** Add a button or menu item that opens the map's address. This works on any Squarespace plan, and visitors get the full screen on a phone.
+1. **Link to the map:** instead of embedding the map in the website, R4HW can add a button or menu item that opens the map's own address. This works on any Squarespace plan. Visitors leave rowersforwater.org for the map's page.
+2. **Add the map to a page:** if R4HW wants visitors to use the map without leaving [rowersforwater.org](https://rowersforwater.org), paste the code from [docs/squarespace-embed.md](docs/squarespace-embed.md) into a Code Block. Squarespace shows it only on the Core, Plus or Advanced plans (Business or Commerce on older accounts).
 
-Either way:
+### Collect water data from clubs
 
-- The map's Guide tab already explains what the map is and what it isn't, so the website page can stay short.
-- The map's **Get involved** button opens rowersforwater.org/action, because the site has no member sign-up page yet. When R4HW adds one, change `R4HW_JOIN` in `app/js/config.js` to its address.
+A majority of clubs on the map have no publicly available water quality samples or sensors within five miles of their boathouse. As of November 24, 2026, only 218 of the 1,243 clubs had one. To add data to the map, R4HW can do the following:
 
-### 3. Choose what to do with sign-in
+1. **Add a club reporting form:** a Google Form, linked to a Google Sheet, where clubs send their test results. R4HW approves each submission, and approved results appear on the club's page on the map. This keeps the process transparent, but it doesn't change pin colors: results show as the club's own tests. Setup takes about 30 minutes, following [docs/club-reports.md](docs/club-reports.md).
+   - R4HW can also give the map's **Get involved** button a page on rowersforwater.org that recommends what to test, such as E. coli or enterococci. Today the button opens rowersforwater.org/action.
+2. **Link existing monitoring programs:** watershed organizations, Waterkeeper groups and state monitoring programs may already sample nearby rivers and lakes. When R4HW finds one that publishes its results online, a developer can add it as a source. Its readings then show on the map under that group's name, as readings: only a flag posted by a public agency gives a pin a color. The team has already connected 21 such public sources. If R4HW partners with sensor programs in the future, their data could be connected the same way.
 
-The prototype shows the screens a real system would need. Club members register and report a water test. Staff review new accounts, approve tests and fix club pins. It can't run R4HW's accounts, because everything stays in the browser it was entered in. Three options:
+### Add the sign-in and admin feature to the map
 
-- **Hide it on the public map.** Build with `ACCOUNTS_PROTOTYPE=0`, and the Sign in button disappears ([`docs/handover.md`](docs/handover.md), step 4). We suggest this until a real version exists. Otherwise visitors may register and expect R4HW to see what they send.
-- **Keep it as a demo.** Use it to show clubs, funders or a developer what accounts could look like.
-- **Build the real version.** Staff sign in through Cloudflare Access with a one-time code sent by email. It's free for up to 50 people, though Cloudflare asks for a card on file. Add club accounts once clubs ask for them. This needs a developer. The plan is in [`docs/accounts-prototype.md`](docs/accounts-prototype.md), under "How the real version would work".
+The prototype contains a club sign-in feature that R4HW could add to the final map. It would let clubs register with R4HW and report the water quality data they collect. As with the Google Form, R4HW staff would have an admin view to review new club accounts and water quality submissions. The team proposes a two-step process:
 
-### 4. Get more clubs testing their water
+1. **Remove the current Sign in button from the prototype map:** so that clubs don't create a profile on the prototype and expect R4HW to receive it, switch the button off when the map moves. Step 4 of [docs/handover.md](docs/handover.md) explains how.
+2. **Build the real feature:** this needs a developer. The plan is under "How the real version would work" in [docs/accounts-prototype.md](docs/accounts-prototype.md): staff sign in through Cloudflare Access in R4HW's Cloudflare account (free for up to 50 people, though Cloudflare asks for a card on file), and club accounts are added once clubs ask for them.
 
-Most clubs on the map have no public water sample or sensor within 5 miles. On 24 Nov 2026, 218 of 1,243 clubs had one. The map can't close that gap itself. New data comes from clubs that test and from groups that already sample. In the client meeting Lauren said having less data is fine, because it "demonstrates the need for partners." Ways to start, from least work to most:
+Until then, the team recommends the Google Form for collecting club data, because it needs no accounts or passwords.
 
-- **Turn on the club report form.** It's a Google Form and sheet in R4HW's Google account, and setup takes about 30 minutes ([`docs/club-reports.md`](docs/club-reports.md)). Clubs send their results without an account. Someone at R4HW approves each one, and approved results appear on the club's page under the club's name. They never change a pin's color. The same form lets a club with no results ask about starting to test. Set it up after the move in section 1, because the map's data job reads the form's sheet.
-- **Give "Get involved" a page about testing.** The Guide's "Help fill the gaps" section asks clubs to test their water and sends them to rowersforwater.org/action. When we checked on 30 Nov 2026, that page didn't mention water testing. A short page could cover:
-  - what to test: the bacteria EPA's recreational water criteria use, E. coli or enterococci in fresh water and enterococci in salt water;
-  - where to send a sample: a certified lab, or a field test kit;
-  - the link to the report form.
-- **Ask regatta hosts first.** Visiting crews row on a regatta course without knowing the water, and each regatta's page on the map already lists the clubs near the course. Ask host clubs, or the watershed councils that host regattas, to sample the course in the week before the event and send the result through the form.
-- **Bring in data that's already collected.** Watershed associations, Waterkeeper groups and state volunteer monitoring programs already sample many rivers and lakes. If one of them publishes its results online, a developer can add it as a source in `backend/`. Its readings then show on the map under that group's name. The map already reads 21 public sources this way. When talking to clubs, ask which groups sample near them.
-- **Add sensor partners.** We told Lauren in the client meeting that data from testing partners would appear on the map under the partner's name. The sensor prototype discussed then was expected around April 2027. Each new partner's feed needs a developer to connect it, the same way as the sources above.
-- **Show the gap when presenting the map.** When showing the map to a club, US Rowing or British Rowing, open a club with no data nearby. Its page says there is no sensor or lab sample within 25 miles in the map's sources. Then ask who already tests near that club.
+## Alter existing code (if needed)
 
-## For developers
+R4HW staff, or a developer working for R4HW, can change the code if needed. The rest of this README explains how it is laid out.
 
-Everything below is for whoever maintains the code.
-
-The map was built in late November 2026 from the team's earlier versions: Pravaek V2's data shown in the Outlook interface. It was then changed after the client meeting that month (transcripts 34 and 35). It deploys as its own Cloudflare Worker with its own link.
-
-## What changed, and why
+## Table 3: Map changes made by the team throughout the course of the project
 
 | Change | Client feedback | Where |
-| --- | --- | --- |
-| The rowing outlook ("Good conditions / Row with caution / Not recommended", best time, good days) is gone. A **Today's conditions** block lists wind range and direction, strongest gust, rain, air and water temperature, river level, NWS alerts and forecast storms, each with its source and time, plus a neutral 7-day strip and an hour-by-hour table. | "People see green and they go." "Rather than saying good conditions, say these are the conditions." Wind direction matters as much as speed. | `js/conditions.js`, `js/detail.js` |
-| **Only agency flags keep a color.** A status that Pravaek V2's own rules produced (rain rule, nearby bacteria sample) shows as a neutral pin with a wave mark and the reading, naming the data source. On 24 Nov 2026 that was 28 of the 30 colored clubs (22 rain-rule reds, 6 bacteria-threshold results); 2 Orange County flags kept their color. | "To whom is that guidance being attributed?" | `attributeStatus` in `js/adapter.js`, `js/pravaek.js`, `js/map.js` |
-| One-time **"What this is / What it isn't"** card, a one-line disclaimer under each conditions block, and a rewritten Guide ("What it is", "What it isn't", "Colors on club pins"). | "Declarative language on what it is and what it isn't." | `js/main.js` |
-| **Water quality first** on club, venue, regatta and spot pages. Weather, rain and river gauges fold into one section that opens by itself when the NWS has an alert out. Empty areas say so: "No sensor or lab sample within 25 miles in our sources", with buttons to ask for testing or suggest a source. The Clubs tab shows how many clubs have any public sample or sensor within 5 miles (218 of 1,243 on 24 Nov). | "Water quality data… is harder for me to find." "It's okay if we don't have as much data… it demonstrates the need for partners." | `js/detail.js`, `js/main.js` |
-| "Check it in your own app" links open the same spot in **Windy** and the **NWS point forecast**, next to the lightning map. | Coaches check their trusted apps (Windy, WeatherBug and others) anyway. | `elsewhere()` in `js/conditions.js` |
-| **Junior / high school** is one regatta and club filter. | "Juniors is usually high school." (74 events carry both tags.) | `js/main.js` |
-| Regatta and venue pages list the **clubs near the course** and show **air quality** outside the weather fold. | Nearest clubs and air alerts around a regatta: "just the facts". | `js/detail.js` |
-| Guide **"Help fill the gaps"**: what happens to data you share, ask for testing, share a club weather station or sensor (prefilled email), got sick after rowing (state health department), report a spill (National Response Center, EPA). | Make it relational, like British Rowing's reporting guidance; "if I'm inputting data… can I contribute?" | `js/main.js` |
+| :- | :- | :- |
+| The rowing outlook ("Good conditions / Row with caution / Not recommended", best time, good days) is gone. Instead, a **Today's conditions** block lists wind range and direction, strongest gust, rain, air and water temperature, river level, NWS alerts and forecast storms, each with its source and time, plus a neutral 7-day strip and an hour-by-hour table. | "People see green and they go." "Rather than saying good conditions, say these are the conditions." Wind direction matters as much as speed. | `js/conditions.js`, `js/detail.js` |
+| **Only agency flags have a color.** A status the map's own rules worked out (from heavy rain, or a nearby bacteria sample) shows as a neutral pin with a wave mark and the reading, and names the data source. On 24 Nov 2026 that was 28 of the 30 colored clubs (22 rain-rule reds, 6 bacteria-threshold results); 2 Orange County flags kept their color. | "To whom is that guidance being attributed?" | `attributeStatus` in `js/adapter.js`, `js/pravaek.js`, `js/map.js` |
+| A one-time **"What this is / What it isn't"** card, a one-line disclaimer under each conditions block, and a rewritten Guide. | "Declarative language on what it is and what it isn't." | `js/main.js` |
+| **Water quality is displayed first** on club, venue, regatta and spot pages, with weather, rain and river gauge data lower down. Where no water quality data is available near a club, the map says so ("No sensor or lab sample within 25 miles in our sources"), with buttons to ask for testing or suggest a source. | "Water quality data… is harder for me to find." "It's okay if we don't have as much data… it demonstrates the need for partners." | `js/detail.js`, `js/main.js` |
+| "Check it in your own app" links open the same spot in **Windy** and the **NWS point forecast**. | Coaches check their trusted apps (Windy, WeatherBug and others) anyway. | `elsewhere()` in `js/conditions.js` |
+| **Junior / high school** clubs are combined into one filter. | "Juniors is usually high school." (74 events carry both tags.) | `js/main.js` |
+| Regatta and venue pages list the **clubs nearest the course** and show **air quality**. | Nearest clubs and air alerts around a regatta: "just the facts". | `js/detail.js` |
+| The Guide's **"Help fill the gaps"** section encourages clubs to test their water, explains what happens to data they share, and shows how to report an illness after rowing to the state health department, or a spill to the National Response Center. | Make it relational, like British Rowing's reporting guidance; "if I'm inputting data… can I contribute?" | `js/main.js` |
 | **Embed mode** for rowersforwater.org: `?embed=1` hides the logo and "Take action" pill; only rowersforwater.org and Squarespace may frame the map. "Get involved" points to rowersforwater.org/action (the site has no member page yet). | Put the map and scorecard on Lauren's Squarespace site. | `deploy/headers.txt`, `js/config.js`, `docs/squarespace-embed.md` |
-
-On-screen copy was written and checked with the Sepia no-slop pass: plain wording, no filler vocabulary, one disclaimer per page, and no claims the data can't back (for example "most clubs on this map have no public sample nearby" rather than a national claim).
 
 ## Run it locally
 
@@ -171,28 +156,28 @@ Compared with Pravaek's live site on 24 Nov 2026: same club list, regatta calend
 | Part | Source | Notes |
 | --- | --- | --- |
 | Page layout, header, tabs, bottom sheet, layer switches, legends, search, routing, install prompt | **Outlook**, copied | `index.html`, `css/app.css` byte for byte, `js/main.js` |
-| Map engine and style | **Outlook**, copied | MapLibre GL JS 5.6.2, OpenFreeMap Positron recolored to the R4HW palette (`js/map.js`) |
-| Today's conditions (facts only; replaces Outlook's rowing outlook) | **New** in this version | `js/conditions.js`, `js/detail.js` |
-| Rain bar, rain chart, NWS alerts, river gauges, USGS sensors, impaired waters, watersheds | **Outlook**, copied | `js/detail.js`, `js/data.js` |
-| Club directory (1,243 clubs, ids, coordinates, location type, tide stations) | **Pravaek V2** | bundled `src/clubs.json`, replaced by the live `/api/v1/snapshot` directory |
-| Water status (green / amber / red / gray, title, reason) | **Pravaek V2** | shown word for word; never recalculated |
-| Source connections (advisory, measured, predicted, weather; color-eligible vs context) | **Pravaek V2** | club page, "Connected sources" |
-| Predicted tides (58 tidal clubs) | **Pravaek V2** data | drawn in the Outlook rain-chart style |
-| AirNow AQI | **Pravaek V2** data | official AQI colors kept |
-| Sewer overflow reports (Charles, Portland, Seattle feeds) | **Pravaek V2** | club page |
-| Wastewater plant layer; outfalls and blooms | **Pravaek V2** layer definitions | drawn as Outlook layers |
-| Water evidence stations, measurements, lab samples | **Pravaek V2** `/api/conditions`, `/api/public-sources` | Outlook's drop pins and parameter chips |
-| Regatta calendar (355 events, 145 venues, organizer feeds) | **Pravaek V2** `/api/regattas` | same format as Outlook's; 17 USRowing 2027 championships have no map point and are listed only |
-| Scorecard draft, Take action steps, sign-in links | **Pravaek V2** | Guide tab |
+| Map engine and style | **Outlook**, copied | MapLibre GL JS 5.6.2, OpenFreeMap Positron recolored to the R4HW palette (js/map.js) |
+| Today's conditions (facts only; replaces Outlook's rowing outlook) | **New** in this version | js/conditions.js, js/detail.js |
+| Rain bar, rain chart, NWS alerts, river gauges, USGS sensors, impaired waters, watersheds | **Outlook**, copied | js/detail.js, js/data.js |
+| Club directory (1,243 clubs, ids, coordinates, location type, tide stations) | **USRowing Find a Club** (1,237 clubs): [usrowing.org/find-a-club](https://usrowing.org/find-a-club)<br>**CRWA** boathouse and flag sites (5): [crwa-flagging.herokuapp.com/boathouses](https://crwa-flagging.herokuapp.com/boathouses)<br>**Georgia Tech Crew** (1): [gtcrew.com/about](https://www.gtcrew.com/about/)<br>**NOAA CO-OPS** tide stations: [tidesandcurrents.noaa.gov](https://tidesandcurrents.noaa.gov/) | bundled src/clubs.json, replaced by the live /api/v1/snapshot directory |
+| Water status (green / amber / red / gray, title, reason) | **CRWA flags** (agency advisory): [crwa-flagging.herokuapp.com/flags](https://crwa-flagging.herokuapp.com/flags)<br>**Orange County Health Care Agency** (agency advisory): [ocbeachinfo.com](https://ocbeachinfo.com/)<br>**USGS BacteriALERT**: [waterservices.usgs.gov/nwis/iv](https://waterservices.usgs.gov/nwis/iv/?format=json&sites=02335000,02335880,02336000&parameterCd=99407&siteStatus=all)<br>**NOAA MRMS radar rainfall**: [mapservices.weather.noaa.gov/raster/rest/services/obs/mrms_qpe/ImageServer](https://mapservices.weather.noaa.gov/raster/rest/services/obs/mrms_qpe/ImageServer)<br>**Bacteria samples**: the sources in the Water evidence row below | shown word for word; never recalculated |
+| Source connections (advisory, measured, predicted, weather; color-eligible vs context) | **Advisory**: CRWA flags, Orange County Health Care Agency (addresses above)<br>**Measured and predicted**: the sources in the Water evidence row below<br>**NWS** alerts: [api.weather.gov](https://api.weather.gov/)<br>**Open-Meteo** rainfall: [api.open-meteo.com](https://open-meteo.com/en/docs) | club page, "Connected sources" |
+| Predicted tides (58 tidal clubs) | **NOAA CO-OPS** tide predictions (31 stations): [api.tidesandcurrents.noaa.gov/api/prod/datagetter](https://api.tidesandcurrents.noaa.gov/api/prod/) | drawn in the Outlook rain-chart style |
+| AirNow AQI | **AirNow** (EPA and state and local air agencies), hourly file: [files.airnowtech.org/airnow/today/reportingarea.dat](https://files.airnowtech.org/airnow/today/reportingarea.dat) | official AQI colors kept |
+| Sewer overflow reports (Charles, Portland, Seattle feeds) | **MWRA** (Charles): [mwra.com/harbor/html/cso_reporting.htm](https://www.mwra.com/harbor/html/cso_reporting.htm)<br>**City of Cambridge** (Charles): [cambridgema.gov/departments/publicworks/combinedseweroverflowreporting](https://www.cambridgema.gov/departments/publicworks/combinedseweroverflowreporting)<br>**Portland BES Big Pipe tracker** (Willamette): [portland.gov/bes/big-pipe-tracker](https://www.portland.gov/bes/big-pipe-tracker)<br>**King County** (Seattle): [your.kingcounty.gov/dnrp/library/wastewater/cso/img/CSO_metadata.CSV](https://your.kingcounty.gov/dnrp/library/wastewater/cso/img/CSO_metadata.CSV) | club page |
+| Wastewater plant layer; outfalls and blooms | **EPA** map layers: [services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services](https://services.arcgis.com/cJ9YHowT8TU7DUyn/arcgis/rest/services/)<br>**Wastewater plants**: National_Sewershed_Web_Map (Clean Watersheds Needs Survey, [epa.gov/cwns](https://www.epa.gov/cwns/sewersheds?tab=map))<br>**Outfalls**: ECHO_NPDES_Facilities_Outfalls, Combined_Sewer_Overflows<br>**Blooms**: Harmful_Algal_Blooms_in_the_US, bloomWatch_Public_view ([epa.gov/habs/bloomwatch](https://www.epa.gov/habs/bloomwatch)) | drawn as Outlook layers |
+| Water evidence stations, measurements, lab samples | **USGS** sensors: [api.waterdata.usgs.gov/ogcapi/v1](https://api.waterdata.usgs.gov/ogcapi/v1/collections/); upstream links: [api.water.usgs.gov/nldi](https://api.water.usgs.gov/nldi/linked-data/)<br>**USGS BacteriALERT**: [ga.water.usgs.gov/bacteria](https://ga.water.usgs.gov/bacteria/)<br>**Reservoir Center** Potomac buoys: [api.water-quality.reservoircenter.org/api](https://api.water-quality.reservoircenter.org/api)<br>**EPA Region 1** Charles River buoy: [www3.epa.gov/region1/buoys/charles/crbuoy.csv](https://www3.epa.gov/region1/buoys/charles/crbuoy.csv)<br>**EPA Water Quality Portal**: [waterqualitydata.us/data/Result/search](https://www.waterqualitydata.us/data/Result/search)<br>**CRWA** flags and monthly samples: [crwa-flagging.herokuapp.com/api/v1/boathouses](https://crwa-flagging.herokuapp.com/api/v1/boathouses), [crwa.org/river-science](https://www.crwa.org/river-science)<br>**DC Water**: [dcwater.com/water-quality-monitoring](https://www.dcwater.com/water-quality-monitoring)<br>**Potomac Riverkeeper Network** via Swim Guide: [theswimguide.org](https://www.theswimguide.org/beach/9113)<br>**Philly RiverCast**: [phillyrivercast.org](https://www.phillyrivercast.org/)<br>**King County** lakes and swim beaches: [data.kingcounty.gov](https://data.kingcounty.gov/resource/vwmt-pvjw.json)<br>**Portland Check the Rec** (8 Willamette sites): [portlandoregon.gov/bes/waterquality/results.cfm](https://www.portlandoregon.gov/bes/waterquality/results.cfm)<br>**Orange County Health Care Agency**: [ocbeachinfo.com](https://ocbeachinfo.com/)<br>**Riverkeeper** (Hudson): [data.riverkeeper.org/recreation](https://data.riverkeeper.org/recreation)<br>**Delaware River Basin Commission**: [nj.gov/drbc/programs/quality/boat-run.html](https://www.nj.gov/drbc/programs/quality/boat-run.html)<br>**ORSANCO** (Ohio River): [arcgis.com/sharing/rest/content/items/3285908b38654125826ad56925d5d55c](https://storymaps.arcgis.com/stories/3285908b38654125826ad56925d5d55c)<br>**Miami Waterkeeper** (Miami-Dade, Fort Lauderdale): [miamiwaterkeeper.org/water-quality](https://miamiwaterkeeper.org/water-quality/)<br>**Blue Water Baltimore**: [services7.arcgis.com/c8xL4vl5qpC34Rk7/arcgis/rest/services/Readings/FeatureServer/0](https://services7.arcgis.com/c8xL4vl5qpC34Rk7/arcgis/rest/services/Readings/FeatureServer/0)<br>**NYC Water Check**: [nycwatercheck.com](https://nycwatercheck.com/)<br>**City of Long Beach**: [longbeach.gov/health/inspections-and-reporting/inspections/recreational-water-samples](https://www.longbeach.gov/health/inspections-and-reporting/inspections/recreational-water-samples/)<br>**SFPUC** (Aquatic Park): [infrastructure.sfwater.org/lims.asmx/getStation](https://webapps.sfpuc.org/sapps/beachesandbay.html)<br>**San Diego Coastkeeper** (Mission Bay, San Diego Bay): [sdcoastkeeper.org](https://www.sdcoastkeeper.org/science/mission-bay-water-quality-monitoring-program/) | Outlook's drop pins and parameter chips |
+| Regatta calendar (355 events, 145 venues, organizer feeds) | **row2k** regatta calendar: [row2k.com/calendar/index.cfm](https://www.row2k.com/calendar/index.cfm)<br>**OpenStreetMap Nominatim** (venue locations): [nominatim.openstreetmap.org](https://nominatim.openstreetmap.org/)<br>**USRowing** 2027–2028 schedule: [usrowing.org/news/usrowing-announces-2027-and-2028-domestic-regatta-schedule](https://usrowing.org/news/usrowing-announces-2027-and-2028-domestic-regatta-schedule)<br>**Boathouse Row** events: [boathouserow.org/events](https://boathouserow.org/events/) | same format as Outlook's; 17 USRowing 2027 championships have no map point and are listed only |
+| Scorecard draft, Take action steps, sign-in links | **The team's report**, Tables 2–4 (draft practices); no outside data<br>**Sign-in links**: Pravaek's site, [r4hw-water-map.riversroots125.chatgpt.site](https://r4hw-water-map.riversroots125.chatgpt.site) | Guide tab |
 | State, HUC8 watershed, club-type guess | Outlook data build | joined by club id (all 1,243 match) |
-| Adapter, Worker routes, scheduled job, polling, status pins, tide chart, AQI and overflow sections, build | **New** | `js/adapter.js`, `js/pravaek.js`, `worker/`, `backend/publish.mjs`, `scripts/`, `css/merged.css` |
-| Server code for colors, imports, regattas, tides, layers, AQI, overflows; water-sample collector | **Pravaek V2** and **Rowers for Water**, copied | `backend/pravaek/`, `backend/rfw/`; see `backend/NOTICE.md` |
+| Adapter, Worker routes, scheduled job, polling, status pins, tide chart, AQI and overflow sections, build | **New** | js/adapter.js, js/pravaek.js, worker/, backend/publish.mjs, scripts/, css/merged.css |
+| Server code for colors, imports, regattas, tides, layers, AQI, overflows; water-sample collector | **Pravaek V2** and **Rowers for Water**, copied | backend/pravaek/, backend/rfw/; see backend/NOTICE.md |
 
 Not reused from Pravaek V2: its Leaflet map, OSM raster tiles, CSS, page layout, GSAP, sign-in dashboards, report uploads and database. Account features (the Club scorecard sign-in) link to the Pravaek site instead.
 
-## Rules kept
+## Coded Map Rules
 
-- Gray is never green. Missing, stale or failed data reads as unknown.
+- Gray is never green: missing, stale or failed data reads as unknown.
 - A color expires two hours after the scheduled job makes it (Pravaek's own site rebuilds per request and uses two minutes). The page checks for a new copy every 10 minutes while visible, stops in the background, and drops it to gray on expiry, so a stalled job shows gray, never an old color. Service worker and browser caches never keep `/api/v1/` answers.
 - The server's title and reason are shown as published. No averaging, no "safe to row" score, and no rowing call of our own.
 - A safety color only when an agency posted it. Everything else is a reading with its source.

@@ -13,19 +13,21 @@ Both links run on the team's Cloudflare account and stop working on 31 December 
 
 ## R4HW Water Map Next Steps
 
+The easiest place to start is the [illustrated guide](docs/map-integration-guide.md). It covers adding the map to Squarespace, collecting club test results, and moving the map to R4HW's accounts in a web browser, with a screenshot for each step.
+
 **Table 2: Proposed next steps**
 
 | Proposed next step | Step-by-step guide |
 | :- | :- |
-| Transfer map ownership to R4HW | [docs/handover.md](docs/handover.md) |
-| Add the map to rowersforwater.org | [docs/squarespace-embed.md](docs/squarespace-embed.md) |
-| Collect water data from clubs | [docs/club-reports.md](docs/club-reports.md) |
+| Transfer map ownership to R4HW | [Illustrated guide, Part 9](docs/map-integration-guide.md#part-9-move-the-map-to-r4hws-own-cloudflare-and-github-about-1-hour-no-code) (web browser only), or [docs/handover.md](docs/handover.md) (with a terminal) |
+| Add the map to rowersforwater.org | [Illustrated guide, Parts 1 to 7](docs/map-integration-guide.md), or the short version in [docs/squarespace-embed.md](docs/squarespace-embed.md) |
+| Collect water data from clubs | [Illustrated guide, Part 8](docs/map-integration-guide.md#part-8-club-logins-where-the-data-is-saved-and-how-r4hw-can-keep-and-edit-it) (copy the team's templates), or [docs/club-reports.md](docs/club-reports.md) (from scratch) |
 | Add the sign-in and admin feature to the map | [docs/accounts-prototype.md](docs/accounts-prototype.md) |
 | Alter existing code (if needed) | [Alter existing code](#alter-existing-code-if-needed) below |
 
 ### Transfer map ownership to R4HW
 
-The most important next step is to move the existing map to R4HW's own accounts before 31 December 2026, when the team's copy stops working. To do this, R4HW opens a free Cloudflare account and a free GitHub account, and the map is transferred to them. Between Lauren and the team, this process should take about 90 minutes. Once transferred, the map will work as it does now, and its data will continue to refresh every 30 minutes. To do this, follow the steps in [docs/handover.md](docs/handover.md).
+The most important next step is to move the existing map to R4HW's own accounts before 31 December 2026, when the team's copy stops working. To do this, R4HW opens a free Cloudflare account and a free GitHub account, and the map is transferred to them. Between Lauren and the team, this process should take about 90 minutes. Once transferred, the map will work as it does now, and its data will continue to refresh every 30 minutes. To do this, follow [Part 9 of the illustrated guide](docs/map-integration-guide.md#part-9-move-the-map-to-r4hws-own-cloudflare-and-github-about-1-hour-no-code), which needs only a web browser, or the steps in [docs/handover.md](docs/handover.md), which use a terminal.
 
 ### Add the map to rowersforwater.org
 
@@ -38,7 +40,7 @@ After transferring ownership, adding the map to R4HW's existing Squarespace site
 
 A majority of clubs on the map have no publicly available water quality samples or sensors within five miles of their boathouse. As of November 24, 2026, only 218 of the 1,243 clubs had one. To add data to the map, R4HW can do the following:
 
-1. **Add a club reporting form:** a Google Form, linked to a Google Sheet, where clubs send their test results. R4HW approves each submission, and approved results appear on the club's page on the map. This keeps the process transparent, but it doesn't change pin colors: results show as the club's own tests. Setup takes about 30 minutes, following [docs/club-reports.md](docs/club-reports.md).
+1. **Add a club reporting form:** a Google Form, linked to a Google Sheet, where clubs send their test results. R4HW approves each submission, and approved results appear on the club's page on the map. This keeps the process transparent, but it doesn't change pin colors: results show as the club's own tests. Setup takes about 10 minutes with the team's templates ([illustrated guide, Part 8](docs/map-integration-guide.md#part-8-club-logins-where-the-data-is-saved-and-how-r4hw-can-keep-and-edit-it)), or about 30 minutes from scratch with [docs/club-reports.md](docs/club-reports.md).
    - R4HW can also give the map's **Get involved** button a page on rowersforwater.org that recommends what to test, such as E. coli or enterococci. Today the button opens rowersforwater.org/action.
 2. **Link existing monitoring programs:** watershed organizations, Waterkeeper groups and state monitoring programs may already sample nearby rivers and lakes. When R4HW finds one that publishes its results online, a developer can add it as a source. Its readings then show on the map under that group's name, as readings: only a flag posted by a public agency gives a pin a color. The team has already connected 21 such public sources. If R4HW partners with sensor programs in the future, their data could be connected the same way.
 
@@ -205,6 +207,7 @@ Not reused from Pravaek V2: its Leaflet map, OSM raster tiles, CSS, page layout,
 | `docs/accounts-prototype.md` | Step-by-step test of the accounts prototype, and how the real version would work |
 | `docs/club-reports.md` | R4HW's setup for the club report form: Google Form, review sheet, published Public tab, two GitHub variables |
 | `docs/handover.md` | Moving the map to R4HW's own Cloudflare and GitHub accounts |
+| `docs/map-integration-guide.md`, `docs/images/` | Illustrated guide for Lauren: Squarespace, club report templates, and the move to R4HW's accounts in a web browser |
 | `docs/squarespace-embed.md` | Putting the map on rowersforwater.org |
 | `.github/workflows/refresh-data.yml` | Runs the job every 30 minutes. Skipped until the repository has the `KV_NAMESPACE_ID` variable (handover step 3) |
 | `wrangler.jsonc` | New Worker `rowing-conditions`, assets `dist/`, `not_found_handling: single-page-application`, `/api/*` to the Worker first, KV binding `DATA` |

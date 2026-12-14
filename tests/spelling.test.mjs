@@ -23,7 +23,8 @@ test('on-screen text uses American spelling', () => {
 
 test('the Guide follows the team’s wording', () => {
   const main = fs.readFileSync(new URL('../app/js/main.js', import.meta.url), 'utf8');
-  assert.match(main, /<h3>Colors on club pins<\/h3>/);
+  assert.match(main, /<h3>What the club pins show<\/h3>/);
+  assert.doesNotMatch(main, /flag posted by a public agency|Colors on club pins/i, 'flag colors were removed in Dec 2026');
   assert.doesNotMatch(main, /<h3>Conditions<\/h3>/);
   assert.doesNotMatch(main, /with a source for every figure/);
   assert.match(main, /click “Get involved\.”<\/p>\s*<div class="row mt"><a class="pill small" href="\$\{R4HW_JOIN\}"/);

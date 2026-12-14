@@ -133,7 +133,7 @@ test('labs: one drop per sampling point, the latest sample wins, per-sample ids 
   assert.equal(labs.find((l) => l.name === 'Brighton Beach').raw, '<10');
 });
 
-test('only an agency flag keeps its colour; Pravaek rule results become neutral readings with their data source', () => {
+test('no status keeps a safety colour: agency notices and Pravaek rule results are neutral readings that name their source', () => {
   const s = adaptStatus([
     { clubId: 'oc', tone: 'green', title: 'Green · public station', reason: 'Green - meets state standards', trigger: 'official-advisory' },
     { clubId: 'rain', tone: 'red', title: 'Red', reason: 'Rain ≥ 1.0 in / 24 h', trigger: 'rain' },
@@ -147,7 +147,8 @@ test('only an agency flag keeps its colour; Pravaek rule results become neutral 
     { clubId: 'rain', sourceId: 'noaa-weather', kind: 'weather', setsColor: true },
   ], [{ id: 'orange-county', name: 'Orange County Health Care Agency' }, { id: 'bacteria-alert', name: 'USGS BacteriaALERT' }, { id: 'noaa-weather', name: 'NOAA / National Weather Service' }]);
   const at = (id) => attributeStatus(clubStatus(s, meta(), id, NOW), conns.get(id));
-  assert.equal(at('oc').tone, 'ok');
+  assert.equal(at('oc').tone, 'context');
+  assert.equal(at('oc').rawTone, 'ok');
   assert.equal(at('oc').agency, true);
   assert.equal(at('oc').setBy, 'Orange County Health Care Agency');
   assert.equal(at('rain').tone, 'context');
@@ -156,7 +157,6 @@ test('only an agency flag keeps its colour; Pravaek rule results become neutral 
   assert.equal(at('lab').tone, 'context');
   assert.equal(at('lab').dataFrom, 'USGS BacteriaALERT');
   assert.equal(at('none').tone, 'unknown');
-  assert.equal(advisoryFlag(at('oc')).label, 'Green · public station', 'the agency flag still reaches the conditions block');
   assert.equal(advisoryFlag(at('lab')), null);
 });
 

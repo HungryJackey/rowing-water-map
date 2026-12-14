@@ -6,10 +6,13 @@ import { esc, safeUrl, stationSignal, measurementTone, labTone, rainWindow, rain
 const NOW = Date.parse('2026-11-03T20:00:00Z');
 const ago = (h) => new Date(NOW - h * HOUR).toISOString();
 
-test('a fresh published flag keeps its colour', () => {
-  assert.equal(stationSignal({ color: 'green', original_rating: 'Blue flag', observed_at: ago(2) }, NOW).tone, 'ok');
-  assert.equal(stationSignal({ color: 'red', original_rating: 'Red flag', observed_at: ago(2) }, NOW).tone, 'avoid');
-  assert.equal(stationSignal({ color: 'yellow', original_rating: 'Yellow', observed_at: ago(2) }, NOW).tone, 'caution');
+test('a fresh published flag is shown in the source’s words, without a colour (Dec 2026)', () => {
+  for (const color of ['green', 'red', 'yellow', 'amber']) {
+    const sig = stationSignal({ color, original_rating: 'Red flag', observed_at: ago(2) }, NOW);
+    assert.equal(sig.tone, 'context');
+    assert.equal(sig.kind, 'advisory');
+    assert.equal(sig.label, 'Source’s rating: Red flag');
+  }
 });
 
 test('grey is never green: a stale or missing advisory falls to unknown', () => {

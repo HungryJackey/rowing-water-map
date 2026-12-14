@@ -1,6 +1,6 @@
 # Club water-test reports: setup for R4HW
 
-Clubs that test their water can send results to R4HW through a Google Form. Answers land in a Google Sheet that only R4HW can open. Nothing appears on the map until someone at R4HW ticks **Approved**. Approved results show on the club's page under the club's name, with the sample date and how it was tested. They never color a pin and are never shown as an agency flag.
+Clubs that test their water can send results to R4HW through a Google Form. Answers land in a Google Sheet that only R4HW can open. Nothing appears on the map until someone at R4HW ticks **Approved**. Approved results show on the club's page under the club's name, with the sample date and how it was tested. They never change a pin and are never shown as an agency notice.
 
 There are no accounts or passwords. The form also lets a club with no results yet ask about starting to test; those answers stay in the sheet.
 

@@ -2,7 +2,7 @@
 
 For Lauren, and for whoever does the technical steps. Prepared 24 November 2026.
 
-Today the map runs on our capstone team's Cloudflare account, and it gets club colors, water samples, regattas, tides, air quality and overflow reports from Pravaek's site. Both end with the project. After this move the map will run entirely on two free accounts owned and managed by R4HW:
+Today the map runs on our capstone team's Cloudflare account, and it gets club water status, water samples, regattas, tides, air quality and overflow reports from Pravaek's site. Both end with the project. After this move the map will run entirely on two free accounts owned and managed by R4HW:
 
 - **Cloudflare** shows the map and stores its data.
 - **GitHub** maintains the code and runs a job every 30 minutes to update the data. The job uses copies of the code Pravaek's site and the Rowers for Water collector ran, so the embedded map will work the same way as the team’s prototype.
@@ -16,7 +16,7 @@ Prefer to stay in a web browser? [Part 9 of the illustrated guide](map-integrati
 - **A free Cloudflare account** with the map (a Worker named `rowing-conditions`) and its data store (a KV namespace named `rowing-conditions-data`).
 - **A free GitHub account** with a repository holding this folder, and the job "Refresh map data" in it. The repository can be public or private. Our team's copy has been public since 3 December 2026.
 
-Day to day there is nothing to do. If a job run fails, GitHub emails the account that owns the workflow. If the job stops for more than two hours, club pins turn gray rather than showing an old color, and the rest of the map keeps working.
+Day to day there is nothing to do. If a job run fails, GitHub emails the account that owns the workflow. If the job stops for more than two hours, club pins turn gray rather than showing an old reading, and the rest of the map keeps working.
 
 **Cost: $0.**
 

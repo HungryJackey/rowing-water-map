@@ -246,7 +246,7 @@ A Google Form lets rowing clubs send in their own water test results without nee
 
 **Step 5. Someone at R4HW checks it.** Is the person really from that club? Do the results look like they came from a real test? If yes, tick the **Approved** box.
 
-**Step 6. The approved results will appear on that club’s page** within an hour. They will be labeled as the club’s own test results, and not an official reading, meaning the map’s pin colors won’t change.
+**Step 6. The approved results will appear on that club’s page** within an hour. They will be labeled as the club’s own test results, and not an official reading. They don’t change how the club’s pin looks.
 
 **Why it helps R4HW**
 

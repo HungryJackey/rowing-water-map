@@ -1,6 +1,6 @@
 // App start, routing, and the four tabs: Map, Regattas, Clubs, Guide.
 // Conditions version of the merged map. Data comes from Pravaek V2 (see data.js and adapter.js). Changes from
-// the client meeting: no rowing call anywhere, only agency flags keep a colour, water quality first, a one-time
+// the client meeting: no rowing call anywhere, no flag colours (Dec 2026), water quality first, a one-time
 // "what this is / isn't" card, contribution routes in the Guide, and an embed mode for rowersforwater.org.
 import { FLOOD, LAYER_GROUPS, PARAMETERS, PRAVAEK_SITE, R4HW_JOIN, RAIN_STEPS, TONES } from './config.js';
 import { clubReports, conditionsOn, loadEvidence, loadRegattasLive, loadShared, loadStatic, refreshColors, searchPlaces, sharedState, statusOf, store } from './data.js';
@@ -90,22 +90,22 @@ const OSM = '<a href="https://www.openstreetmap.org/copyright" target="_blank" r
 // One line on how fresh the Pravaek V2 water status is. Shown under the club legend.
 function statusFreshness() {
   const st = sharedState();
-  if (st === 'checking') return 'Checking for water-quality flags and readings…';
+  if (st === 'checking') return 'Checking for water-quality readings…';
   if (st === 'unavailable') return 'The water-status service didn’t answer. Pins show locations only, and every club reads as no current data.';
   if (st === 'expired') return 'The last water status has expired, so it isn’t shown as current. Retrying.';
   const n = statusCounts();
-  const flags = n.ok + n.caution + n.avoid;
-  return `${flags} ${flags === 1 ? 'club has' : 'clubs have'} an agency flag and ${n.context} ${n.context === 1 ? 'has' : 'have'} public data nearby. Checked ${fmtAge(store.shared.generatedAt)}.`;
+  const k = n.ok + n.caution + n.avoid + n.context;
+  return `${k} ${k === 1 ? 'club has' : 'clubs have'} public water data nearby. Checked ${fmtAge(store.shared.generatedAt)}.`;
 }
 
 // ---- MAP tab
 function legendFor(id) {
   if (id === 'clubs') {
-    return `${['ok', 'caution', 'avoid', 'context'].map((t) => `<div class="legend-row"><img class="legend-ico" alt="" src="${iconURL.status(t)}">${esc(statusLabel(t))}</div>`).join('')}
-      <div class="legend-row"><span class="dot" style="background:var(--blue)"></span>No current flag or reading · boathouse or verified launch</div>
-      <div class="legend-row"><span class="dot" style="background:#fff;box-shadow:inset 0 0 0 2.500px var(--blue)"></span>No current flag or reading · directory pin, may be an office or campus</div>
+    return `<div class="legend-row"><img class="legend-ico" alt="" src="${iconURL.status('context')}">Public water data nearby. Tap for the reading.</div>
+      <div class="legend-row"><span class="dot" style="background:var(--blue)"></span>No current reading · boathouse or verified launch</div>
+      <div class="legend-row"><span class="dot" style="background:#fff;box-shadow:inset 0 0 0 2.500px var(--blue)"></span>No current reading · directory pin, may be an office or campus</div>
       <p class="fine mt">${esc(statusFreshness())}</p>
-      <p class="fine mt">A color always belongs to the agency that posted it, and the club page names the agency. No pin says whether it’s safe to row.</p>`;
+      <p class="fine mt">The club page names the source of each reading. No pin says whether it’s safe to row.</p>`;
   }
   if (id === 'regattas') {
     return `<div class="legend-row"><img class="legend-ico" alt="" src="${iconURL.diamond('#D1A94A')}">Racing within 30 days</div>
@@ -128,7 +128,7 @@ function legendFor(id) {
     const live = store.evidenceLive ? 'Current copy, updated about every 30 minutes.' : 'Saved copy. Times show how old each reading is.';
     return `<div class="filter-label" style="margin-top:0">Show results for</div>
       <div class="chips" role="group" aria-label="Water parameter">${PARAMETERS.map((p) => `<button class="chip" data-param="${p.id}" aria-pressed="${state.parameter === p.id}">${esc(p.label)}</button>`).join('')}</div>
-      <div class="mt">${['ok', 'caution', 'avoid', 'context', 'unusual', 'historic', 'unknown'].map((t) => `<div class="legend-row"><img class="legend-ico" alt="" src="${iconURL.drop(t)}">${esc(TONES[t].label)}</div>`).join('')}</div>
+      <div class="mt">${['context', 'unusual', 'historic', 'unknown'].map((t) => `<div class="legend-row"><img class="legend-ico" alt="" src="${iconURL.drop(t)}">${esc(TONES[t].label)}</div>`).join('')}</div>
       <p class="fine mt">Signal types stay separate, and nothing is averaged. There is no “safe to row” score. ${live}</p>`;
   }
   if (id === 'impaired') return '<p>States report these waters to EPA as not meeting a water-quality standard. Tap the map for the listing. Zoom in to see them.</p>';
@@ -139,13 +139,11 @@ function legendFor(id) {
   return '';
 }
 
-const statusLabel = (tone) => ({ ok: 'Green flag posted by a public agency', caution: 'Caution flag posted by a public agency', avoid: 'Red flag posted by a public agency', context: 'Public data nearby, no agency flag. Tap for the reading.' })[tone];
-
 function layerDesc(l) {
   if (l.id === 'clubs') {
     const n = statusCounts();
     const k = n.ok + n.caution + n.avoid + n.context;
-    return `${store.clubs.length.toLocaleString('en-US')} clubs and programs${sharedState() === 'current' ? `, ${k} with a flag or reading` : ''}`;
+    return `${store.clubs.length.toLocaleString('en-US')} clubs and programs${sharedState() === 'current' ? `, ${k} with a reading` : ''}`;
   }
   if (l.id === 'regattas') return `${store.regattas.length} events at ${store.venues.length} venues, 2026 onward`;
   return l.desc;
@@ -358,7 +356,7 @@ function coverageLine() {
 const KIND_FILTERS = [['all', 'All'], ['club', 'Club'], ['college', 'College'], ['junior', 'Junior / high school'], ['masters', 'Masters']];
 const inKind = (c, kind) => (kind === 'junior' ? c.kind === 'junior' || c.kind === 'school' : c.kind === kind);
 const QUALITY_FILTERS = [['all', 'All pins'], ['boathouse', 'Boathouse located']];
-const STATUS_FILTERS = [['all', 'All'], ['current', 'Has a flag or reading']];
+const STATUS_FILTERS = [['all', 'All'], ['current', 'Has a reading']];
 
 function filteredClubs() {
   const f = ui.club;
@@ -431,7 +429,7 @@ function renderGuideTab() {
     <h1>About this map</h1>
     <div class="section"><h3>What it is</h3><p>This map provides estimated locations of U.S. rowing clubs and regattas, alongside publicly available water quality data. Source information and the most recent known data collection period are included for each location.</p></div>
     <div class="section"><h3>What it isn’t</h3><p>The water quality data collection points may sit miles from your launch, and therefore, this map cannot act as a safety rating. Your club’s rules, your coach, and your own discretion should come first.</p></div>
-    <div class="section"><h3>Colors on club pins</h3><p>A colored pin indicates that a public agency has posted water quality data at your location. A pin with a wave symbol indicates that publicly available water quality data has been identified near the club, but no safety color was assigned by the source. A plain dot indicates that no current water quality data has been found at your location. This means the water quality is unknown. It doesn’t mean the water is clean, or that it is unsafe.</p></div>
+    <div class="section"><h3>What the club pins show</h3><p>A pin with a wave symbol indicates that publicly available water quality data has been identified near the club. A plain dot indicates that no current water quality data has been found at your location. This means the water quality is unknown. It doesn’t mean the water is clean, or that it is unsafe.</p></div>
     <div class="section"><h3>Samples and sensors</h3><p>Sensors and lab samples near a club add context. They don’t measure the water at your dock, and old readings stay marked as old.</p></div>
 
     <div id="install-box"></div>
@@ -451,7 +449,7 @@ function renderGuideTab() {
       <p class="mt">Most of the club locations on this map have no publicly available water quality samples or sensors within 5 miles. Your club is encouraged to take ownership of its water quality. To learn more about how to conduct water testing at your site, click “Get involved.”</p>
       <div class="row mt"><a class="pill small" href="${R4HW_JOIN}" target="_blank" rel="noopener">Get involved ${ico('out')}</a></div>
       <div class="band-soft mt"><p><b>What happens to data you share</b></p>
-        <p class="small mt">Scorecard answers stay between your club and Rowers for Healthy Watersheds. They don’t change anything on this public map. Water tests a club reports appear on that club’s page under the club’s name, after Rowers for Healthy Watersheds reviews them. The plan is for sensor and lab data from testing partners to appear the same way, under the partner’s name. A self-report is never shown as an agency flag.</p></div>
+        <p class="small mt">Scorecard answers stay between your club and Rowers for Healthy Watersheds. They don’t change anything on this public map. Water tests a club reports appear on that club’s page under the club’s name, after Rowers for Healthy Watersheds reviews them. The plan is for sensor and lab data from testing partners to appear the same way, under the partner’s name. A self-report is never shown as an agency notice.</p></div>
       <details class="tier mt"><summary>Report your club’s water test</summary>
         <p class="mt">If your club tests its water, or sends samples to a lab, send the result to Rowers for Healthy Watersheds. After review it appears on your club’s page.</p>
         <div class="row mt" id="guide-report"><a class="pill small" href="${esc(sensorMail())}">Email the result</a></div>
@@ -499,7 +497,7 @@ function renderGuideTab() {
         <div class="src-row"><b>Map data</b>${OSM}, under the Open Database License (ODbL). Map tiles from OpenFreeMap, with map design from OpenMapTiles. Venue and some club coordinates also come from OpenStreetMap.</div>
         <div class="src-row"><b>Weather at a point</b><a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, under CC BY 4.0. Place search uses Open-Meteo, with location data from <a href="https://www.geonames.org/" target="_blank" rel="noopener">GeoNames</a> under a Creative Commons Attribution license.</div>
         <div class="src-row"><b>Government data</b>Data from NOAA, the National Weather Service, USGS, AirNow and US EPA is in the public domain. Radar images come from the Iowa Environmental Mesonet at Iowa State University.</div>
-        <div class="src-row"><b>This version</b>Club matching and water rules from the earlier R4HW water map by Pravaek; interface and map style from the Outlook rowing-water map. The data itself comes from the sources above. Changed after the client meeting in November 2026: plain conditions in place of the rowing outlook, and color only for agency flags. A separate link: the earlier maps are unchanged.</div>
+        <div class="src-row"><b>This version</b>Club matching and water rules from the earlier R4HW water map by Pravaek; interface and map style from the Outlook rowing-water map. The data itself comes from the sources above. Changed after the client meeting in November 2026: plain conditions in place of the rowing outlook. In December 2026, flag colors were removed from the map. A separate link: the earlier maps are unchanged.</div>
         <div class="src-row"><b>Software and fonts</b><a href="https://github.com/maplibre/maplibre-gl-js/blob/v5.6.2/LICENSE.txt" target="_blank" rel="noopener">MapLibre GL JS</a>, under the BSD 3-Clause license. Archivo Black and Space Grotesk fonts, under the SIL Open Font License.</div>
         <div class="src-row"><b>Logo and photo</b>The logo belongs to Rowers for Healthy Watersheds. Photo from Unsplash, as used on rowersforwater.org.</div>
       </div>

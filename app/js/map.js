@@ -286,7 +286,7 @@ function addCoreLayers() {
   } });
   map.addLayer({ id: 'clubs-label', type: 'symbol', source: 'clubs', minzoom: 11.5, filter: ['!', ['has', 'point_count']], layout: { 'text-field': ['get', 'name'], 'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, 1.1], 'text-anchor': 'top', 'text-max-width': 11, 'text-optional': true }, paint: { 'text-color': '#0F4068', 'text-halo-color': '#fff', 'text-halo-width': 1.5 } });
 
-  // Clubs with an agency flag (agency colour) or a Pravaek V2 reading (neutral blue). Agency red on top.
+  // Clubs with an agency notice or a Pravaek V2 reading: all neutral blue since flag colours were removed (Dec 2026).
   map.addSource('club-status', { type: 'geojson', data: clubGeoJSON(true) });
   map.addLayer({ id: 'club-status', type: 'symbol', source: 'club-status', layout: {
     'icon-image': ['get', 'icon'], 'icon-allow-overlap': true, 'symbol-sort-key': ['get', 'order'],
@@ -367,7 +367,7 @@ function bindInteractions() {
     const p = f.properties;
     let sub = '';
     if (p.kind === 'venue') sub = p.next_name ? `Next: ${p.next_name}, ${p.next_when}` : 'No upcoming date published';
-    if (p.kind === 'club') sub = p.tone && p.tone !== 'unknown' ? (statusOf(p.id).agency ? `Flag posted by ${statusOf(p.id).setBy}` : 'Public water data nearby, no agency flag') : p.q ? 'Boathouse or verified launch' : 'Directory pin, may be an office or campus';
+    if (p.kind === 'club') sub = p.tone && p.tone !== 'unknown' ? (statusOf(p.id).agency ? `Notice posted by ${statusOf(p.id).setBy}` : 'Public water data nearby') : p.q ? 'Boathouse or verified launch' : 'Directory pin, may be an office or campus';
     if (p.flood_status) sub = FLOOD[p.flood_status].label;
     tip.setLngLat(f.geometry.coordinates).setHTML(`${esc(p.name || p.location)}${sub ? `<span class="tip-sub">${esc(sub)}</span>` : ''}`).addTo(map);
   });

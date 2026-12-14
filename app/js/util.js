@@ -104,9 +104,8 @@ export function stationSignal(s, now = Date.now()) {
     return { tone: 'context', kind: 'sensor', label: 'Sensor reading, no range applied' };
   }
   if (!(age <= ADVISORY_MAX_AGE)) return { tone: 'unknown', kind: 'advisory', label: 'No current status' };
-  if (s.color === 'green') return { tone: 'ok', kind: 'advisory', label: rating };
-  if (s.color === 'amber' || s.color === 'yellow') return { tone: 'caution', kind: 'advisory', label: rating };
-  if (s.color === 'red') return { tone: 'avoid', kind: 'advisory', label: rating };
+  // An agency's posted rating is shown in its own words, without a safety colour (flag colours removed, Dec 2026).
+  if (['green', 'amber', 'yellow', 'red'].includes(s.color)) return { tone: 'context', kind: 'advisory', label: rating ? `Source’s rating: ${rating}` : 'Rating posted by the source' };
   return { tone: 'unknown', kind: 'advisory', label: /older|unavailable/i.test(rating) || !rating ? 'No current status' : rating };
 }
 

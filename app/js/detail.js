@@ -3,7 +3,7 @@
 // Conditions version: water quality comes first on every page, and the old rowing outlook (good / caution /
 // not recommended) is replaced by a plain "Today's conditions" block that names a source for every figure.
 import { FLOOD, PRAVAEK_SITE, TONES } from './config.js';
-import { alertsAt, flagFor, forecastAt, impairedNear, measurementsFor, nearestEvidence, nearestGauge, conditionsOn, stationById, statusOf, store, usgsNear, watershedAt } from './data.js';
+import { alertsAt, forecastAt, impairedNear, measurementsFor, nearestEvidence, nearestGauge, conditionsOn, stationById, statusOf, store, usgsNear, watershedAt } from './data.js';
 import { compass, describeWeek, elsewhere, fmtHour } from './conditions.js';
 import { renderAirQuality, renderConnections, renderOverflows, renderStatus, renderTides, statusTag } from './pravaek.js';
 import { renderClubReports } from './reports.js';
@@ -297,10 +297,9 @@ export async function computeConditions(lat, lng, { clubId } = {}) {
   await store.evidenceReady;
   const gauge = gauges.status === 'fulfilled' ? gauges.value.find((g) => g.km <= 10) || null : null;
   const water = waterTemperature(lat, lng, sensors.status === 'fulfilled' ? sensors.value : []);
-  const flag = clubId ? flagFor(clubId) : null;
   const status = clubId ? statusOf(clubId) : null;
   const week = describeWeek(fc.value, { alerts: alerts.status === 'fulfilled' ? alerts.value : [] });
-  return { week, fc: fc.value, water, gauge, flag, status, alertsChecked: alerts.status === 'fulfilled', lat, lng };
+  return { week, fc: fc.value, water, gauge, status, alertsChecked: alerts.status === 'fulfilled', lat, lng };
 }
 
 // One short line for lists (saved clubs): today's wind and rain, nothing more.
@@ -336,7 +335,6 @@ function renderConditionsBody(el, o, selected) {
     const lines = [];
     for (const a of d.alerts) lines.push(`National Weather Service: ${esc(a.event)}${a.ends ? `, until ${esc(fmtWhen(a.ends))}` : ''}.`);
     for (const n of d.notes) lines.push(`${esc(n.text)} <span class="muted">(Open-Meteo)</span>`);
-    if (d.isToday && o.flag) lines.push(`Posted flag for this club: “${esc(o.flag.label)}” (${esc(o.status?.setBy || 'agency')}).`);
     if (d.isToday && rain72.known && rain72.total >= RAIN_AFTER_IN) lines.push(`${rain72.total.toFixed(2)} in of rain in the last 72 hours. Some health departments, such as the City of Long Beach, advise staying out of the water for 72 hours after ${RAIN_AFTER_IN} in or more.`);
     if (d.isToday && !o.alertsChecked) lines.push('National Weather Service alerts couldn’t be checked. Look at weather.gov before you launch.');
     body = `
@@ -467,7 +465,7 @@ export function showClub(id) {
       <button class="pill ghost small" type="button" data-share>${ico('share')} Share</button>
     </div>
     <div data-s="r4hw" hidden></div>
-    <div class="section"><h3>Water quality</h3><div data-s="status"><p class="note">Checking for a water-quality flag or reading…</p></div></div>
+    <div class="section"><h3>Water quality</h3><div data-s="status"><p class="note">Checking for a water-quality reading…</p></div></div>
     ${evidenceSection()}
     <div class="section" hidden><h3>Tests reported by the club</h3><div data-s="reports"></div></div>
     <div class="section"><h3>Sewer overflow reports</h3><div data-s="overflows"></div></div>
@@ -479,7 +477,7 @@ export function showClub(id) {
     <div class="section"><h3>Your watershed</h3><div data-s="shed"></div></div>
     <div class="section"><h3>Regattas within 100 miles</h3>${nearby.length ? nearby.map((x) => eventRow(x.e)).join('') : '<p class="note">No upcoming dates published nearby yet.</p>'}</div>
     ${conditionsOn() ? '' : DISCLAIMER}
-    <p class="fine">Club record from ${link(c.source, /usrowing/.test(c.source || '') ? 'USRowing Find a Club' : 'the club’s listing')}. Each flag and reading above names its own source. Club level is assumed from the club name. State and watershed from USGS and Census outlines${c.state ? '' : ' (not yet worked out for this club)'}.</p>`, { lat: c.lat, lng: c.lng });
+    <p class="fine">Club record from ${link(c.source, /usrowing/.test(c.source || '') ? 'USRowing Find a Club' : 'the club’s listing')}. Each reading above names its own source. Club level is assumed from the club name. State and watershed from USGS and Census outlines${c.state ? '' : ' (not yet worked out for this club)'}.</p>`, { lat: c.lat, lng: c.lng });
   el.querySelector('[data-save]').addEventListener('click', (ev) => {
     const on = toggleSaved(id);
     ev.currentTarget.innerHTML = `${ico(on ? 'star-on' : 'star')} ${on ? 'My club' : 'Save as my club'}`;

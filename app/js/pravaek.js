@@ -23,7 +23,7 @@ export function renderStatus(el, club) {
   if (!el) return;
   const s = statusOf(club.id);
   if (s.state === 'checking') {
-    el.innerHTML = '<p class="note">Checking for a water-quality flag or reading…</p>';
+    el.innerHTML = '<p class="note">Checking for a water-quality reading…</p>';
     return;
   }
   if (s.state === 'unavailable' || s.state === 'expired') {
@@ -34,23 +34,23 @@ export function renderStatus(el, club) {
   const checked = s.evaluatedAt ? `Checked ${fmtWhen(s.evaluatedAt)} (${fmtAge(s.evaluatedAt)}).` : '';
   if (s.tone === 'unknown') {
     el.innerHTML = `<div class="band club-status status-unknown"><img class="signal-ico" alt="" src="${iconURL.drop('unknown')}"><div>
-      <b>No current water-quality flag or reading</b>
-      <p class="small" style="margin-top:4px">No agency has posted a flag for this club, and no recent public sample is close enough to use. Gray means unknown. It doesn’t mean clean.</p></div></div>
+      <b>No current water-quality reading</b>
+      <p class="small" style="margin-top:4px">No agency has posted a notice for this club, and no recent public sample is close enough to use. Gray means unknown. It doesn’t mean clean.</p></div></div>
       <p class="fine mt">${esc(checked)} <a href="#/guide/help">Help fill the gap</a></p>`;
     return;
   }
   if (s.agency) {
-    el.innerHTML = `<div class="band club-status status-${esc(s.tone)}"><img class="signal-ico" alt="" src="${iconURL.drop(s.tone)}"><div>
-      <b>Flag posted by ${s.setByUrl ? link(s.setByUrl, s.setBy) : esc(s.setBy)}</b>
+    el.innerHTML = `<div class="band club-status status-context"><img class="signal-ico" alt="" src="${iconURL.drop('context')}"><div>
+      <b>Notice posted by ${s.setByUrl ? link(s.setByUrl, s.setBy) : esc(s.setBy)}</b>
       ${s.reason ? `<p class="small" style="margin-top:4px">“${esc(readable(s.reason))}”</p>` : ''}
-      <p class="small" style="margin-top:4px">The color is the agency’s, not ours. It covers the station the agency names, which may not be your launch.</p></div></div>
+      <p class="small" style="margin-top:4px">Shown as the agency posted it, without a color. It covers the station the agency names, which may not be your launch.</p></div></div>
       <p class="fine mt">${esc(checked)} Matched to this club by the map’s rules.</p>`;
     return;
   }
   el.innerHTML = `<div class="band club-status status-context"><img class="signal-ico" alt="" src="${iconURL.drop('context')}"><div>
-      <b>Public data near this club, no agency flag</b>
+      <b>Public data near this club</b>
       ${s.reason ? `<p class="small" style="margin-top:4px">${esc(readable(s.reason))}</p>` : ''}
-      <p class="small" style="margin-top:4px">${s.dataFrom ? `Data from ${s.dataUrl ? link(s.dataUrl, s.dataFrom) : esc(s.dataFrom)}. ` : ''}The map’s own rule picked out this reading. No agency made a call here, so it has no color.</p></div></div>
+      <p class="small" style="margin-top:4px">${s.dataFrom ? `Data from ${s.dataUrl ? link(s.dataUrl, s.dataFrom) : esc(s.dataFrom)}. ` : ''}The map’s own rule picked out this reading.</p></div></div>
       <p class="fine mt">${esc(checked)}</p>`;
 }
 
@@ -235,7 +235,7 @@ export async function renderOverflows(el, lat, lng, clubId) {
 export function statusTag(id) {
   const s = statusOf(id);
   if (s.tone === 'unknown') return '';
-  return `<span class="tag tone-tag" style="--t:${TONES[s.tone].color}">${s.agency ? 'Agency flag' : 'Public data nearby'}</span>`;
+  return `<span class="tag tone-tag" style="--t:${TONES[s.tone].color}">${s.agency ? 'Agency notice' : 'Public data nearby'}</span>`;
 }
 
 export function statusCounts() {

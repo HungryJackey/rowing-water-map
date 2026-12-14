@@ -86,7 +86,7 @@ export const LAYER_GROUPS = [
     { id: 'gauges', name: 'River gauges', desc: 'Flood status. NOAA National Water Prediction Service', on: false },
   ] },
   { title: 'Water evidence', layers: [
-    { id: 'evidence', name: 'Water-quality evidence', desc: 'Flags, sensors and lab samples', on: false },
+    { id: 'evidence', name: 'Water-quality evidence', desc: 'Agency notices, sensors and lab samples', on: false },
     { id: 'impaired', name: 'Impaired waters', desc: 'EPA listing. Not a daily condition', on: false, context: true },
     { id: 'outfalls', name: 'Sewer outfalls', desc: 'Locations only, not live overflows. Zoom in', on: false },
     { id: 'wastewater', name: 'Wastewater plants', desc: 'EPA plant locations, not overflows. Zoom in', on: false },

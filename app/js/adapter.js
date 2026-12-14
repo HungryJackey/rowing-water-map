@@ -127,8 +127,9 @@ export function advisoryFlag(status) {
   return { tone: status.tone, label: status.title };
 }
 
-// Who stands behind a club's status, and which colour this map may show for it.
-// Only a flag that a public agency posted for that spot (trigger "official-advisory") keeps its colour.
+// Who stands behind a club's status. No status keeps a safety colour (flag colours removed, Dec 2026):
+// a notice a public agency posted for that spot (trigger "official-advisory") is shown as a neutral
+// reading that names the agency.
 // A status that Pravaek V2's own rules worked out from public data (heavy rain, a nearby bacteria sample)
 // becomes a reading in the neutral "context" tone: the colour would be our evaluator's judgment, and the
 // client asked that the map never look like it is making the call.
@@ -140,7 +141,7 @@ export function attributeStatus(s, connections = []) {
   if (s.tone === 'unknown') return { ...s, rawTone: 'unknown', agency: false, setBy: null, dataFrom: null };
   if (s.trigger === 'official-advisory') {
     const c = list.find((x) => x.kind === 'official-advisory' && x.setsColor);
-    return { ...s, rawTone: s.tone, agency: true, setBy: c?.sourceName || 'the agency that posted it', setByUrl: c?.sourceUrl || null, dataFrom: null };
+    return { ...s, rawTone: s.tone, tone: 'context', agency: true, setBy: c?.sourceName || 'the agency that posted it', setByUrl: c?.sourceUrl || null, dataFrom: null };
   }
   const d = list.find(RULE_DATA[s.trigger] || ((x) => x.setsColor && x.sourceId !== 'noaa-weather'));
   return { ...s, rawTone: s.tone, tone: 'context', agency: false, setBy: 'the map’s rules', dataFrom: d?.sourceName || null, dataUrl: d?.sourceUrl || null };

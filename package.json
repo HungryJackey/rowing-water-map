@@ -2,7 +2,7 @@
   "name": "rowing-conditions-map",
   "private": true,
   "type": "module",
-  "description": "Conditions version of the merged rowing map: no rowing call, colour only for agency flags, water quality first. A separate Cloudflare Worker.",
+  "description": "Conditions version of the merged rowing map: no rowing call, no flag colors, water quality first. A separate Cloudflare Worker.",
   "scripts": {
     "data": "node scripts/refresh_data.mjs",
     "build": "node scripts/build.mjs",
